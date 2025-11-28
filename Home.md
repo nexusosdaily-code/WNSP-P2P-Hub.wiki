@@ -10,9 +10,10 @@
 
 | Page | Description |
 |------|-------------|
+| [🌍 What is NexusOS?](What-is-NexusOS.md) | Understand the 7 problems NexusOS solves |
 | [🏆 Achievements & Breakthroughs](Achievements.md) | Complete history of all technical milestones |
 | [🗺️ Roadmap](Roadmap.md) | Future development plans and vision |
-| [📡 WNSP Protocol Versions](WNSP-Protocol.md) | Technical documentation of WNSP v1.0 → v5.0 |
+| [📡 WNSP Protocol Versions](WNSP-Protocol.md) | Technical documentation of WNSP v1.0 → v6.0 |
 | [💼 P2P Hub Features](P2P-Hub-Features.md) | Current working features and user guide |
 | [🔬 Physics Foundation](Physics-Foundation.md) | The science behind WNSP |
 | [📜 NexusOS Constitution](NexusOS-Constitution.md) | Formal governance clauses with automatic enforcement |
@@ -59,7 +60,7 @@ Where:
 
 | Metric | Value |
 |--------|-------|
-| Protocol Versions | v1.0, v2.0, v3.0, v4.0, v5.0 |
+| Protocol Versions | v1.0, v2.0, v3.0, v4.0, v5.0, v6.0 |
 | Total Breakthroughs | 30+ |
 | Lines of Code | 60,000+ |
 | Core Modules | 20+ |

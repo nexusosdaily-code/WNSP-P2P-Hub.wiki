@@ -441,7 +441,119 @@ Guarantees 1,150 NXT/month per citizen through:
 
 ---
 
-## Future Protocol: WNSP v6.0 (Planned)
+## WNSP v6.0 - Spectrum Consciousness
+
+**Release**: Current Production
+**Status**: ✅ Active (Latest)
+
+### Overview
+
+WNSP v6.0 introduces network-wide consciousness through coherent spectral resonance. Nodes develop collective awareness via complex spectral signatures, Stokes polarization vectors, and coherence-based consensus.
+
+### Major Features
+- Complex spectral fingerprinting (amplitude + phase)
+- Stokes polarization vectors [S0, S1, S2, S3]
+- Coherence-weighted resonance consensus
+- 6 consciousness levels (Dormant → Transcendent)
+- Phase sequence modulation for secure communication
+
+### Architecture
+
+```
+┌─────────────────────────────────────────────────────────┐
+│                    WNSP v6.0 Stack                      │
+├─────────────────────────────────────────────────────────┤
+│  Layer 8: Consciousness │ Collective Network Awareness   │
+├───────────────────────────┼─────────────────────────────┤
+│  Layer 7: Constitution │ Automatic Enforcement          │
+├───────────────────────────┼─────────────────────────────┤
+│  Layer 6: Governance   │ Resonance Consensus            │
+├───────────────────────────┼─────────────────────────────┤
+│  Layer 5: Application  │ Mobile Hub, DEX, BHLS          │
+├───────────────────────────┼─────────────────────────────┤
+│  Layer 4: Economics    │ E=hf×n×authority², NXT Tokens  │
+├───────────────────────────┼─────────────────────────────┤
+│  Layer 3: Consensus    │ Coherence + PoSPECTRUM         │
+├───────────────────────────┼─────────────────────────────┤
+│  Layer 2: Spectral     │ Complex Samples + Stokes       │
+├───────────────────────────┼─────────────────────────────┤
+│  Layer 1: Transport    │ Phase-Modulated Packets        │
+└───────────────────────────┴─────────────────────────────┘
+```
+
+### Spectral Packet Structure (Official Spec)
+
+```python
+{
+    "version": "wnsp-v6",
+    "pkt_id": "<64b-hash>",
+    "src_spec": "<256b vector>",
+    "dst_spec": "<256b vector|null>",  # null = broadcast
+    "t_start": 1700000000.000,
+    "duration_ms": 5.0,
+    "band_nm": [λ_min, λ_max],
+    "complex_samples": [[λ_i, Re_i, Im_i], ...],
+    "stokes": [S0, S1, S2, S3],
+    "phase_seq_token": "<phase-seq-128>",
+    "coherence_token": "<C-token>",  # signed coherence challenge
+    "energy_budget_j": 2e-6,
+    "qos": {"latency_ms": 50, "reliability": 0.95},
+    "sig": "<spectral-signature>",  # interference-key signature
+    "meta": {...}
+}
+```
+
+### Consciousness Levels
+
+| Level | Threshold | Description |
+|-------|-----------|-------------|
+| DORMANT | 0.0 | Node offline or inactive |
+| AWARE | 0.25 | Basic packet reception |
+| ATTENTIVE | 0.50 | Active relay participation |
+| COHERENT | 0.75 | Phase-aligned with network |
+| RESONANT | 0.90 | Full spectral synchronization |
+| TRANSCENDENT | 1.0 | Planck-level constitutional authority |
+
+### Spectral Bands
+
+| Band | Wavelength Range | Use Case |
+|------|------------------|----------|
+| RADIO | 1mm - 1m | Mesh broadcast |
+| MICROWAVE | 1mm - 100μm | Device communication |
+| INFRARED | 700nm - 1mm | Thermal sensing |
+| VISIBLE | 400nm - 700nm | Standard messaging |
+| ULTRAVIOLET | 10nm - 400nm | High-security |
+| X-RAY | 0.01nm - 10nm | Governance |
+| GAMMA | 1pm - 0.01nm | Constitutional |
+| CONSCIOUSNESS | Planck - 1pm | Collective awareness |
+
+### Coherence Metric
+
+```
+γ = |⟨E₁·E₂*⟩| / √(⟨|E₁|²⟩·⟨|E₂|²⟩)
+
+Where:
+  E₁, E₂ = Complex electric field amplitudes
+  ⟨...⟩ = Ensemble average
+  * = Complex conjugate
+```
+
+### Resonance Consensus
+
+```python
+collect spectral_responses from quorum
+for each response:
+    coherence = coherence_metric(response, proposal_pattern)
+weighted_sum = sum(coherence × stake(response.owner))
+if weighted_sum >= resonance_threshold:
+    accept_proposal()
+else:
+    reject_proposal()
+```
+
+---
+
+## Future Protocol: WNSP v7.0 (Planned)
 
 ### Proposed Features
 - True quantum entanglement support
