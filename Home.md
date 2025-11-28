@@ -12,6 +12,7 @@
 |------|-------------|
 | [🌍 What is NexusOS?](What-is-NexusOS.md) | Understand the 7 problems NexusOS solves |
 | [💡 Universal Language of Light](Universal-Language-of-Light.md) | Educational guide: How the universe communicates |
+| [🎓 SIS400: Spectral Information Systems](SIS400-Spectral-Information-Systems.md) | University course curriculum for higher learners |
 | [🏆 Achievements & Breakthroughs](Achievements.md) | Complete history of all technical milestones |
 | [🗺️ Roadmap](Roadmap.md) | Future development plans and vision |
 | [📡 WNSP Protocol Versions](WNSP-Protocol.md) | Technical documentation of WNSP v1.0 → v6.0 |
