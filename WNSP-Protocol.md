@@ -346,13 +346,109 @@ def generate_5d_signature(message: bytes, private_key: bytes) -> bytes:
 
 ---
 
-## Future Protocol: WNSP v4.0 (Planned)
+## WNSP v4.0 - Quantum Extensions
+
+**Release**: Architecture Phase
+**Status**: ✅ Active
+
+### Major Improvements
+- Quantum vacuum energy simulation
+- Enhanced PoSPECTRUM consensus
+- Multi-tier physical attestation
+- Resonant frequency optimization
+
+### Technical Specs
+```
+Encoding: Quantum-enhanced spectral mapping
+Energy Model: E = h × f × n_cycles
+Attestation: Multi-tier physical proof
+Consensus: Enhanced PoSPECTRUM
+```
+
+---
+
+## WNSP v5.0 - 7-Band Multi-Scale Architecture
+
+**Release**: Current Production
+**Status**: ✅ Active (Latest)
+
+### Major Improvements
+- 7-band authority hierarchy (Nano→Planck)
+- Constitutional governance integration
+- Authority-weighted energy formula
+- V4 backwards compatibility
+
+### Architecture
+
+```
+┌─────────────────────────────────────────────────────────┐
+│                    WNSP v5.0 Stack                      │
+├─────────────────────────────────────────────────────────┤
+│  Layer 7: Constitution │ Automatic Enforcement          │
+├───────────────────────────┼─────────────────────────────┤
+│  Layer 6: Governance   │ 7-Band Authority System        │
+├───────────────────────────┼─────────────────────────────┤
+│  Layer 5: Application  │ Mobile Hub, DEX, BHLS          │
+├───────────────────────────┼─────────────────────────────┤
+│  Layer 4: Economics    │ E=hf×n×authority², NXT Tokens  │
+├───────────────────────────┼─────────────────────────────┤
+│  Layer 3: Consensus    │ PoSPECTRUM + GhostDAG          │
+├───────────────────────────┼─────────────────────────────┤
+│  Layer 2: Abstraction  │ Hardware Abstraction Layer     │
+├───────────────────────────┼─────────────────────────────┤
+│  Layer 1: Transport    │ BLE / WiFi / LoRa / Optical    │
+└───────────────────────────┴─────────────────────────────┘
+```
+
+### 7-Band Authority System
+
+| Band | Name | Weight | Use Case |
+|------|------|--------|----------|
+| 1 | NANO | 10⁻⁹ | Standard user operations |
+| 2 | MICRO | 10⁻⁶ | Enhanced privileges |
+| 3 | MILLI | 10⁻³ | Validator operations |
+| 4 | CENTI | 10⁻² | Pool management |
+| 5 | DECI | 10⁻¹ | Governance proposals |
+| 6 | YOCTO | 10⁻²⁴ | Rights protection |
+| 7 | PLANCK | 5.39×10⁻⁴⁴ | Constitutional amendments |
+
+### Enhanced Energy Formula
+
+```python
+# WNSP v5.0 Energy Calculation
+E = h × f × n_cycles × authority²
+
+Where:
+  h = Planck's constant (6.626 × 10⁻³⁴ J·s)
+  f = Frequency (Hz)
+  n_cycles = Number of validation cycles
+  authority = Authority band weight
+```
+
+### Constitutional Integration
+
+- **C-0001**: Non-Dominance (max 5% authority)
+- **C-0002**: Immutable Rights protection
+- **C-0003**: Energy-Backed Validity
+
+### BHLS Floor System
+
+Guarantees 1,150 NXT/month per citizen through:
+- Economic Loop System (5 milestones)
+- Messaging burns → orbital transitions
+- DEX liquidity allocation
+- Community ownership
+
+---
+
+## Future Protocol: WNSP v6.0 (Planned)
 
 ### Proposed Features
 - True quantum entanglement support
 - Neural interface integration
 - Interplanetary routing
 - Self-evolving protocol rules
+- Cross-chain physics bridges
 
 ---
 

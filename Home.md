@@ -12,9 +12,10 @@
 |------|-------------|
 | [🏆 Achievements & Breakthroughs](Achievements.md) | Complete history of all technical milestones |
 | [🗺️ Roadmap](Roadmap.md) | Future development plans and vision |
-| [📡 WNSP Protocol Versions](WNSP-Protocol.md) | Technical documentation of WNSP v1.0 → v3.0 |
+| [📡 WNSP Protocol Versions](WNSP-Protocol.md) | Technical documentation of WNSP v1.0 → v5.0 |
 | [💼 P2P Hub Features](P2P-Hub-Features.md) | Current working features and user guide |
 | [🔬 Physics Foundation](Physics-Foundation.md) | The science behind WNSP |
+| [📜 NexusOS Constitution](NexusOS-Constitution.md) | Formal governance clauses with automatic enforcement |
 
 ---
 
@@ -30,11 +31,14 @@ Traditional blockchains use SHA-256 or similar cryptographic hashes. WNSP uses *
 ### 2. Quantum Economics (E=hf)
 Every transaction costs energy based on Planck's equation:
 ```
-E = h × f
+E = h × f × n_cycles × authority²
+
 Where:
   E = Energy cost in NXT tokens
   h = Planck's constant (6.626 × 10⁻³⁴ J·s)
   f = Frequency of the message wavelength
+  n_cycles = Number of validation cycles
+  authority = Authority weight (Nano→Planck scale)
 ```
 
 ### 3. True Peer-to-Peer Mesh
@@ -43,25 +47,34 @@ Where:
 - Works offline (mesh routing)
 - Censorship-resistant by design
 
+### 4. Constitutional Governance
+- **NexusOS Constitution v1** with 3 formal clauses
+- Automatic enforcement via ConstitutionalEnforcer
+- 7-band authority hierarchy (Nano, Micro, Milli, Centi, Deci, Yocto, Planck)
+- Quarantine system for constitutional violations
+
 ---
 
 ## Project Statistics
 
 | Metric | Value |
 |--------|-------|
-| Protocol Versions | v1.0, v2.0, v3.0 |
-| Total Breakthroughs | 25+ |
-| Lines of Code | 50,000+ |
-| Core Modules | 15+ |
-| Working Features | Live Streaming, DAG Messaging, DEX, Wallet |
+| Protocol Versions | v1.0, v2.0, v3.0, v4.0, v5.0 |
+| Total Breakthroughs | 30+ |
+| Lines of Code | 60,000+ |
+| Core Modules | 20+ |
+| Working Features | Live Streaming, DAG Messaging, DEX, Wallet, Governance |
+| BHLS Floor | 1,150 NXT/month guaranteed |
 
 ---
 
 ## Core Philosophy
 
-> **"Your phone IS the blockchain node."**
+> **"Constructing the rules of nature into the governance of civilization."**
 
 WNSP P2P Hub is designed around the principle that every smartphone should be a fully functional node in a decentralized network. No mining rigs. No data centers. Just people connecting directly with each other.
+
+**Basic Human Living Standards (BHLS)**: Every citizen is guaranteed 1,150 NXT/month floor through the physics-based economic system.
 
 ---
 
@@ -70,10 +83,10 @@ WNSP P2P Hub is designed around the principle that every smartphone should be a 
 **GPL v3 (GNU General Public License v3.0)**
 
 This ensures:
-- ✅ Community ownership
-- ✅ Open source forever
-- ✅ Prevents corporate exploitation
-- ✅ Modifications must remain open source
+- Community ownership
+- Open source forever
+- Prevents corporate exploitation
+- Modifications must remain open source
 
 ---
 
@@ -81,10 +94,12 @@ This ensures:
 
 1. Visit the live app at your deployed URL
 2. Register with your phone number
-3. Add friends to your network
-4. Start broadcasting or receiving live streams
+3. Access the Mobile Blockchain Hub
+4. Explore: Wallet, DEX, Governance, DAG Messaging
 5. All transactions use E=hf energy costs
 
 ---
 
-*Built with ❤️ for a decentralized future*
+*Built with physics for a decentralized future*
+
+*Last Updated: November 2025*
