@@ -16,7 +16,9 @@
 | [📘 Spectral Information Science Textbook](Spectral-Information-Science-Textbook.md) | Complete textbook: 12 chapters, equations, labs, problem sets |
 | [📄 **WNSP Spectral Encoding Standard**](WNSP-Spectral-Encoding-Standard.md) | **ACADEMIC PAPER: The ASCII Table of Light** — wavelength encoding vs binary |
 | [🚀 **Post-Digital Paradigm Roadmap**](Post-Digital-Paradigm-Roadmap.md) | **STRATEGIC VISION:** 4-stage roadmap from digital → spectral computing |
-| [⚛️ **Λ-Boson Theory**](Lambda-Boson-Theory.md) | **PHYSICS PAPER:** New particle class with wavelength alternation → mass |
+| [⚛️ **Λ-Boson Theory**](Lambda-Boson-Theory.md) | **EINSTEIN:** New particle class with wavelength alternation → mass |
+| [🌊 **Feynman Spectral Paths**](Feynman-Spectral-Paths.md) | **FEYNMAN:** Sum over all wavelengths — path integral in spectral space |
+| [⚡ **Tesla Resonant Transfer**](Tesla-Resonant-Spectral-Transfer.md) | **TESLA:** Resonance principles applied to wavelength energy transfer |
 | [🏆 Achievements & Breakthroughs](Achievements.md) | Complete history of all technical milestones |
 | [🗺️ Roadmap](Roadmap.md) | Future development plans and vision |
 | [📡 WNSP Protocol Versions](WNSP-Protocol.md) | Technical documentation of WNSP v1.0 → v6.0 |
