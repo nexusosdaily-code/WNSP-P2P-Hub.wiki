@@ -19,6 +19,7 @@
 | [⚛️ **Λ-Boson Theory**](Lambda-Boson-Theory.md) | **EINSTEIN:** New particle class with wavelength alternation → mass |
 | [🌊 **Feynman Spectral Paths**](Feynman-Spectral-Paths.md) | **FEYNMAN:** Sum over all wavelengths — path integral in spectral space |
 | [⚡ **Tesla Resonant Transfer**](Tesla-Resonant-Spectral-Transfer.md) | **TESLA:** Resonance principles applied to wavelength energy transfer |
+| [🌌 **Oscillatory Cosmogenesis**](Oscillatory-Cosmogenesis.md) | **COSMOLOGY:** The Big Bang as the first oscillation — primordial Λ-boson |
 | [🏆 Achievements & Breakthroughs](Achievements.md) | Complete history of all technical milestones |
 | [🗺️ Roadmap](Roadmap.md) | Future development plans and vision |
 | [📡 WNSP Protocol Versions](WNSP-Protocol.md) | Technical documentation of WNSP v1.0 → v6.0 |
