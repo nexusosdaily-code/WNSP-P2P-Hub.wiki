@@ -25,6 +25,7 @@
 | [📡 WNSP Protocol Versions](WNSP-Protocol.md) | Technical documentation of WNSP v1.0 → v6.0 |
 | [💼 P2P Hub Features](P2P-Hub-Features.md) | Current working features and user guide |
 | [🔬 Physics Foundation](Physics-Foundation.md) | The science behind WNSP |
+| [🚀 **Resonance Propulsion**](Resonance-Propulsion.md) | **PHYSICS:** Lambda Boson propulsion research (Λ = hf/c²) |
 | [📜 NexusOS Constitution](NexusOS-Constitution.md) | Formal governance clauses with automatic enforcement |
 
 ---
