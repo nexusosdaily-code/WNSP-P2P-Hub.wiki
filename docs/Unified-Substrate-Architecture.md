@@ -6,6 +6,39 @@
 
 ---
 
+## Fundamental Implications
+
+The WNSP v7.1 Unified Substrate represents a **paradigm shift** from traditional blockchain and economic systems. These implications are not incremental improvements — they are foundational changes to how civilization can operate.
+
+### 1. Physics Replaces Trust
+Traditional blockchains rely on cryptographic puzzles and economic incentives. NexusOS uses **physics itself** as the arbiter of truth. Lambda Boson (Λ = hf/c²) means every transaction carries real mass-equivalent from photon oscillation. You cannot fake physics.
+
+### 2. Constitutional Law Becomes Executable Code
+The three constitutional clauses (Non-Dominance, Immutable Rights, Energy-Backed Validity) are not suggestions — they are **automatically enforced** at the substrate level. No governance vote, no wealthy actor, no centralized authority can override them. The constitution IS the code.
+
+### 3. Basic Human Needs Become Immutable Rights
+The BHLS floor (1,150 NXT/month) is protected at the YOCTO level — the smallest measurable unit. The substrate **prevents any transaction** that would push a citizen below their basic living standards. Poverty becomes a solvable physics problem.
+
+### 4. All Economic Activity Unifies Under One Substrate
+Wallets, DEX, governance, media, messaging — **every module validates through the same substrate**. There is no fragmentation, no siloed systems, no integration complexity. One physics layer governs all.
+
+### 5. Oscillation IS Mass
+Lambda Boson unifies Planck's E=hf with Einstein's E=mc². When you send a message, make a trade, or cast a vote, you are **moving real mass-equivalent** through the network. Economic activity becomes measurable in kilograms.
+
+### 6. Energy-Backed Governance
+Per C-0003, governance actions require proportional energy escrow. This means:
+- No empty promises — votes cost energy
+- No spam governance — proposals require stake
+- No plutocracy — energy limits prevent dominance
+
+### 7. SDK Revenue Sustains Development Forever
+The 0.5% SDK fee is enforced at the substrate level, routing to the founder wallet. This cannot be forked away or governance-voted out. Sustainable development is **physics-guaranteed**.
+
+### 8. 2+ Characters Per Particle Wave
+WNSP v7's oscillating wavelength encoding achieves 2+ characters per particle — meaning information density doubles compared to traditional photon encoding. This makes decentralized media (video, streaming) economically viable.
+
+---
+
 ## Overview
 
 The WNSP v7.1 Unified Substrate Architecture represents a fundamental advancement in NexusOS - the world's first physics-based blockchain where **all modules are governed by a single Lambda Boson substrate**.
