@@ -85,7 +85,7 @@ Therefore mass IS oscillation: Λ = hf/c²
 
 ## Full Paper
 
-See: [PRIMORDIAL_FIELD_THEORY.md](../PRIMORDIAL_FIELD_THEORY.md)
+**[Read the Full Paper](https://github.com/nexusosdaily-code/WNSP-P2P-Hub/blob/main/PRIMORDIAL_FIELD_THEORY.md)**
 
 ---
 
