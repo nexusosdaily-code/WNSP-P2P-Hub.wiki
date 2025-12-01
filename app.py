@@ -988,29 +988,45 @@ def main():
     
     elif module == "📄 Documentation":
         # Technical documentation page
-        st.title("📄 WNSP v7.1 Unified Substrate Architecture")
-        st.markdown("**Complete Technical Documentation**")
+        st.title("📄 WNSP v7.1 Technical Documentation")
+        st.markdown("**Complete Physics-Based Architecture Documentation**")
         st.divider()
         
-        try:
-            with open("docs/Unified-Substrate-Architecture.md", "r") as f:
-                doc_content = f.read()
-            
-            # Download button
-            st.download_button(
-                label="⬇️ Download Documentation (Markdown)",
-                data=doc_content,
-                file_name="Unified-Substrate-Architecture.md",
-                mime="text/markdown"
-            )
-            
-            st.divider()
-            
-            # Render the markdown
-            st.markdown(doc_content)
-            
-        except FileNotFoundError:
-            st.error("Documentation file not found. Please check docs/Unified-Substrate-Architecture.md")
+        doc_tab, ascii_tab = st.tabs(["🏗️ Unified Substrate Architecture", "📊 ASCII-Wavelength Table"])
+        
+        with doc_tab:
+            try:
+                with open("docs/Unified-Substrate-Architecture.md", "r") as f:
+                    doc_content = f.read()
+                
+                st.download_button(
+                    label="⬇️ Download Architecture Docs",
+                    data=doc_content,
+                    file_name="Unified-Substrate-Architecture.md",
+                    mime="text/markdown"
+                )
+                st.divider()
+                st.markdown(doc_content)
+                
+            except FileNotFoundError:
+                st.error("Documentation file not found.")
+        
+        with ascii_tab:
+            try:
+                with open("docs/ASCII-Wavelength-Table.md", "r") as f:
+                    ascii_content = f.read()
+                
+                st.download_button(
+                    label="⬇️ Download ASCII-Wavelength Table",
+                    data=ascii_content,
+                    file_name="ASCII-Wavelength-Table.md",
+                    mime="text/markdown"
+                )
+                st.divider()
+                st.markdown(ascii_content)
+                
+            except FileNotFoundError:
+                st.error("ASCII-Wavelength table not found.")
     
     elif module == "🚀 Resonance Propulsion":
         # Electromagnetic resonance propulsion research
