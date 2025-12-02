@@ -226,6 +226,6 @@ This table is not arbitrary. It maps human-readable text to the electromagnetic 
 
 1. **Planck's Law (1900)**: E = hf — Energy from frequency
 2. **Einstein's Equivalence (1905)**: E = mc² — Energy is mass
-3. **Lambda Boson (2024)**: Λ = hf/c² — Oscillation IS mass
+3. **Lambda Boson (2025)**: Λ = hf/c² — Oscillation IS mass
 
 Every message in NexusOS carries real, calculable mass-equivalent. This is the foundation of physics-based economics.

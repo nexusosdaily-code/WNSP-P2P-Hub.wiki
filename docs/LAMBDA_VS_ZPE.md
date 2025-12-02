@@ -199,7 +199,7 @@ The λ-framework does not claim:
 E = hf       (Planck 1900)      Energy from frequency
 E = mc²      (Einstein 1905)    Mass-energy equivalence  
 Λ = hf/c²    (Lambda Boson)     Oscillation IS mass
-λ-mode       (WNSP 2024)        Information IN oscillation
+λ-mode       (WNSP 2025)        Information IN oscillation
 ```
 
 **λ builds on Nobel Prize-winning physics. It does not replace it.**

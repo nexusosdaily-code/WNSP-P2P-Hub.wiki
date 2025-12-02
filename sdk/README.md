@@ -106,7 +106,7 @@ W-ASCII v7 is built on **Lambda Boson (Λ = hf/c²)** - the mass-equivalent of o
 |----------|-----------|---------|
 | E = hf | Planck 1900 | Energy from frequency |
 | E = mc² | Einstein 1905 | Mass-energy equivalence |
-| **Λ = hf/c²** | Lambda Boson 2024 | Oscillation IS mass |
+| **Λ = hf/c²** | Lambda Boson 2025 | Oscillation IS mass |
 
 Every character in W-ASCII v7 maps to spectral properties (Frequency, Amplitude, Lambda state), enabling physics-based data transmission.
 

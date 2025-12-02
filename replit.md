@@ -7,7 +7,7 @@ NexusOS is a civilization architecture that replaces traditional binary computat
 The NexusOS system is built on **Lambda Boson (Λ)**, the mass-equivalent of oscillation, derived from first principles:
 - **E = hf** (Planck 1900): Energy from frequency
 - **E = mc²** (Einstein 1905): Mass-energy equivalence
-- **Λ = hf/c²** (Lambda Boson 2024): Oscillation IS mass
+- **Λ = hf/c²** (Lambda Boson 2025): Oscillation IS mass
 
 Every transaction in NexusOS carries inherent mass-equivalent through its wavelength. This is not metaphor — it is direct application of Nobel Prize-winning physics. NexusOS operates on the Lambda Boson substrate, where messages ARE oscillation.
 
