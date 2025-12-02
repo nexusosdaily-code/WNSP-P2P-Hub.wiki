@@ -119,3 +119,4 @@ GPLv3 - Community Owned
 - [GitHub Repository](https://github.com/nexusosdaily-code/WNSP-P2P-Hub)
 - [Full Specification](https://github.com/nexusosdaily-code/WNSP-P2P-Hub/blob/main/WNSP-v7.1-Full-Specification.md)
 - [Developer Guide](https://github.com/nexusosdaily-code/WNSP-P2P-Hub/blob/main/WNSP-v7.1-Developer-Guide.md)
+- [Lambda vs Zero-Point Energy](https://github.com/nexusosdaily-code/WNSP-P2P-Hub/blob/main/docs/LAMBDA_VS_ZPE.md) - Why λ is NOT ZPE
