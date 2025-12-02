@@ -130,6 +130,28 @@ Lambda Mass = (Planck Constant × Frequency) / (Speed of Light)²
 
 Every transaction in NexusOS carries inherent mass-equivalent through its wavelength.
 
+### Critical Clarification: λ-Mode vs Zero-Point Energy
+
+**The λ-mode is NOT Zero-Point Energy (ZPE).**
+
+| Property | λ-Mode | Zero-Point Energy |
+|----------|--------|-------------------|
+| Ontology | Engineered informational state | Vacuum energy fluctuation |
+| Origin | Human-imposed structure | Fundamental physics |
+| Information | High (symbolic) | None |
+| Tunability | Full | None |
+| Theory | Maxwell + Shannon + Encoding | QED |
+
+λ is a **structured informational mode** of the electromagnetic field—not a new particle, not vacuum energy, not exotic physics. It emerges from encoding symbolic alphabets into wave properties (frequency, phase, polarization).
+
+**What λ does NOT claim:**
+- ❌ Free energy or ZPE extraction
+- ❌ New particles or bosons
+- ❌ Violations of thermodynamics
+- ❌ Beyond-Standard-Model physics
+
+For the formal analysis, see: [Lambda vs ZPE (PDF)](https://github.com/nexusosdaily-code/WNSP-P2P-Hub/blob/main/docs/LAMBDA_VS_ZPE.pdf)
+
 ---
 
 ## Architecture Components
