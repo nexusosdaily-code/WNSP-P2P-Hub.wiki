@@ -724,16 +724,43 @@ def get_certification_engine() -> WNSPCertificationEngine:
     return _global_engine
 
 
-def certify_implementation(name: str, version: str = "1.0.0") -> WNSPCertificate:
+def certify_implementation(
+    name: str, 
+    version: str = "1.0.0",
+    wascii_encoder: Optional[Callable] = None,
+    lambda_calculator: Optional[Callable] = None,
+    require_hooks: bool = False
+) -> WNSPCertificate:
     """
     Convenience function to certify an implementation.
+    
+    Args:
+        name: Implementation name
+        version: Version string
+        wascii_encoder: Custom W-ASCII encoder function (char -> dict with F, A, λ)
+        lambda_calculator: Custom Lambda mass calculator (freq -> mass in kg)
+        require_hooks: If True, certification fails without custom hooks
     
     Usage:
         from wnsp_v7.certification_engine import certify_implementation
         
+        # Basic certification (tests substrate only)
         cert = certify_implementation("MyWNSPNode", "1.0.0")
+        
+        # Full certification with your implementation
+        def my_calc(freq):
+            h = 6.62607015e-34
+            c = 299792458
+            return (h * freq) / (c ** 2)
+        
+        cert = certify_implementation("MyWNSPNode", "1.0.0", lambda_calculator=my_calc)
         if cert.valid:
             print(f"Certified! ID: {cert.certificate_id}")
     """
     engine = get_certification_engine()
-    return engine.run_full_test_suite(name, version)
+    return engine.run_full_test_suite(
+        name, version, 
+        wascii_encoder=wascii_encoder,
+        lambda_calculator=lambda_calculator,
+        require_hooks=require_hooks
+    )
