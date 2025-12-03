@@ -1,51 +1,74 @@
 # Morning Push Checklist
 
-## Step 1: Clear Git Lock (if needed)
-```bash
-rm -f .git/index.lock
-```
+## Your Repository
+**Target:** `https://github.com/nexusosdaily-code/WNSP-P2P-Hub.git`
 
-## Step 2: Set Remote URL with Token
+---
+
+## Step 1: Update Remote with Fresh Token
 ```bash
 git remote set-url wnsp-hub "https://x-access-token:${GITHUB_TOKEN}@github.com/nexusosdaily-code/WNSP-P2P-Hub.git"
 ```
 
-## Step 3: Add, Commit, Push
+## Step 2: Clear Any Lock File (if needed)
+```bash
+rm -f .git/index.lock
+```
+
+## Step 3: Pull First (GitHub requires this)
+```bash
+git pull wnsp-hub main --no-rebase
+```
+
+## Step 4: Add, Commit, Push
 ```bash
 git add -A && git commit -m "Governance framework v1.0.0 - Fork Covenant established" && git push wnsp-hub main
 ```
 
-## Step 4: Create GitHub Release
+---
 
-1. Go to: `github.com/nexusosdaily-code/WNSP-P2P-Hub/releases`
+## If Push Still Fails
+
+Try force push (only if you're sure your local is correct):
+```bash
+git push wnsp-hub main --force
+```
+
+Or from desktop, use GitHub Desktop app to push.
+
+---
+
+## After Push: Create GitHub Release
+
+1. Go to: **https://github.com/nexusosdaily-code/WNSP-P2P-Hub/releases**
 2. Click **"Create a new release"**
 3. Tag: `v1.0.0`
 4. Title: `NexusOS Governance Framework v1.0.0`
 5. Copy content from `GITHUB_RELEASE_v1.0.0.md`
 6. Click **"Publish release"**
 
-## Step 5: Post Announcement
-
-Copy this to GitHub Discussions or wherever your community gathers:
-
 ---
 
-**NexusOS Governance Framework v1.0.0 Released**
+## Announcement Text (copy/paste)
 
-With 364+ clones in 48 hours, we've established formal governance to prevent fragmentation.
+```
+NexusOS Governance Framework v1.0.0 Released
 
-**All forks claiming NexusOS compatibility must now comply with the Fork Covenant:**
+With 364+ clones in 48 hours, we've established formal governance.
+
+All forks claiming NexusOS compatibility must comply with the Fork Covenant:
 - Preserve Lambda Boson physics (Λ = hf/c²)
 - Implement all 3 constitutional clauses
 - Maintain BHLS floor ≥ 1,150 NXT/month
 - Use 7-band spectral authority
 - Include GPL v3.0 license
 
-**WNSP v7.x is the official MAINLINE.**
+WNSP v7.x is the official MAINLINE.
 
-Read the full governance docs: `governance/GOVERNANCE.md`
+Read: governance/FORK_COVENANT.md
 
 Forks that violate these requirements must NOT use the "NexusOS" name.
+```
 
 ---
 
@@ -60,11 +83,8 @@ Forks that violate these requirements must NOT use the "NexusOS" name.
 | governance/UPGRADE_PROTOCOL.md | NEW |
 | governance/DEVELOPER_COUNCIL.md | UPDATED |
 | mobile_api.py | UPDATED with governance endpoints |
-| 100_Years_of_Discovery_WNSP_Timeline.docx | PRESERVED |
-| GITHUB_RELEASE_v1.0.0.md | NEW (for release notes) |
 
 ---
 
-**Total: ~33,690+ files ready to push**
-
-Good luck! The governance framework is ready to protect NexusOS.
+**Repository:** https://github.com/nexusosdaily-code/WNSP-P2P-Hub
+**Branch:** main
