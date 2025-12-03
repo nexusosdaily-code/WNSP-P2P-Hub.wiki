@@ -349,6 +349,58 @@ The Blockchain Hub is part of the larger **NexusOS Civilization Operating System
 
 ---
 
+## 🏭 Industry Framework (NEW - December 2025)
+
+**Universal Substrate → Industry-Specific Adapters**
+
+The Lambda Boson substrate extends to multiple industries while maintaining constitutional physics constraints. Every sector operation flows through the universal substrate with Lambda mass signatures.
+
+### Sector Policy Packs (`sector_policies/`)
+JSON configurations defining operations, band mappings, escrow requirements, and attestations for each industry:
+- `energy.json` - Power grid operations
+- `security.json` - Access control & secure communications
+- `military.json` - Command & control with confined dominance
+- `supply_chain.json` - Provenance & logistics
+
+### Domain Adapters (`wnsp_v7/industry/`)
+Industry-specific Python adapters built on the universal substrate:
+
+| Sector | Key Operations | Authority Bands |
+|--------|----------------|-----------------|
+| **Energy** | Power generation, grid balancing, conservation verification | YOCTO (grid ops), ZEPTO (generation) |
+| **Security** | Authentication, authorization, threat escalation | FEMTO (auth), ATTO (alerts), YOCTO (escalation) |
+| **Military** | Command issuance, coalition coordination, confined dominance | ATTO (tactical), YOCTO (mission), PLANCK (strategic) |
+| **Supply Chain** | Asset creation, custody transfer, provenance verification | FEMTO (transfers), YOCTO (certification) |
+
+### 7-Band Spectral Authority Hierarchy
+```
+PLANCK  → Strategic/constitutional (95% quorum, 1M NXT escrow)
+YOCTO   → Mission-critical operations (80% quorum, 100K NXT)
+ZEPTO   → High-authority operations (60% quorum, 10K NXT)
+ATTO    → Tactical/alert operations (40% quorum, 1K NXT)
+FEMTO   → Standard operations (20% quorum, 100 NXT)
+PICO    → Routine operations (10% quorum, 10 NXT)
+NANO    → Basic operations (5% quorum, 1 NXT)
+```
+
+### SDK Examples (`sdk/examples/`)
+Complete demos for each sector showing physics-based operations:
+- `energy_demo.py` - Conservation law enforcement
+- `security_demo.py` - Wavelength-encoded identity
+- `military_demo.py` - Confined dominance windows
+- `supply_chain_demo.py` - Lambda custody chains
+
+### Key Principle
+> "The primordial substrate becomes governance of civilization"
+
+As developers build adapters for more sectors, the Lambda substrate gains visibility across the entire economy while enforcing the same fundamental rules everywhere:
+- **Non-Dominance**: No entity >5% authority (except confined windows)
+- **Conservation**: Energy/value cannot be created from nothing
+- **Energy Escrow**: All actions require physics-backed stake
+- **Lambda Signatures**: Every operation carries auditable Λ = hf/c² mass
+
+---
+
 ## 🤝 Contributing
 
 We welcome contributions! Here's how:
@@ -428,7 +480,7 @@ See [LICENSE](LICENSE) file for full terms.
 
 ---
 
-*Last Updated: November 28, 2025*
+*Last Updated: December 3, 2025*
 
 ---
 
