@@ -204,41 +204,7 @@ class LegalAdapter(IndustryAdapter):
     ARBITRATION_FEE_RATE = 0.02
     
     def __init__(self):
-        from .base import SectorPolicy
-        default_policy = {
-            'sector_id': 'legal',
-            'sector_name': 'Legal & Justice',
-            'version': '1.0.0',
-            'description': 'Lambda-backed contracts and dispute resolution',
-            'band_mappings': {
-                'PLANCK': {'min_energy_escrow_nxt': 10000, 'multi_party_required': True, 'quorum_percent': 90},
-                'YOCTO': {'min_energy_escrow_nxt': 1000, 'multi_party_required': True, 'quorum_percent': 75},
-                'ZEPTO': {'min_energy_escrow_nxt': 100, 'multi_party_required': True, 'quorum_percent': 51},
-                'ATTO': {'min_energy_escrow_nxt': 10, 'multi_party_required': True, 'quorum_percent': 51},
-                'FEMTO': {'min_energy_escrow_nxt': 1, 'multi_party_required': False, 'quorum_percent': 0},
-                'PICO': {'min_energy_escrow_nxt': 0.1, 'multi_party_required': False, 'quorum_percent': 0},
-                'NANO': {'min_energy_escrow_nxt': 0, 'multi_party_required': False, 'quorum_percent': 0}
-            },
-            'operations': [
-                {'operation_id': 'create_contract', 'required_band': 'PICO', 'energy_cost_multiplier': 1.0, 'attestations_required': []},
-                {'operation_id': 'sign_contract', 'required_band': 'FEMTO', 'energy_cost_multiplier': 2.0, 'attestations_required': ['identity_verification', 'consent']},
-                {'operation_id': 'execute_contract', 'required_band': 'ATTO', 'energy_cost_multiplier': 3.0, 'attestations_required': ['all_signatures']},
-                {'operation_id': 'fulfill_contract', 'required_band': 'PICO', 'energy_cost_multiplier': 1.0, 'attestations_required': ['performance_verification']},
-                {'operation_id': 'breach_contract', 'required_band': 'FEMTO', 'energy_cost_multiplier': 2.0, 'attestations_required': ['evidence']},
-                {'operation_id': 'file_dispute', 'required_band': 'PICO', 'energy_cost_multiplier': 1.0, 'attestations_required': ['identity_verification']},
-                {'operation_id': 'mediate', 'required_band': 'FEMTO', 'energy_cost_multiplier': 2.0, 'attestations_required': ['mediator_certification']},
-                {'operation_id': 'arbitrate', 'required_band': 'ATTO', 'energy_cost_multiplier': 5.0, 'attestations_required': ['arbitrator_certification', 'party_consent']},
-                {'operation_id': 'resolve_dispute', 'required_band': 'ATTO', 'energy_cost_multiplier': 3.0, 'attestations_required': ['resolution_authority']},
-                {'operation_id': 'appeal', 'required_band': 'ZEPTO', 'energy_cost_multiplier': 10.0, 'attestations_required': ['grounds_for_appeal']},
-                {'operation_id': 'bhls_legal_aid', 'required_band': 'NANO', 'energy_cost_multiplier': 0.0, 'attestations_required': ['bhls_eligibility']}
-            ],
-            'constraints': {
-                'max_dominance_percent': 5,
-                'max_appeal_rounds': 2,
-                'mediation_required_threshold_nxt': 1000
-            }
-        }
-        super().__init__(policy=SectorPolicy(default_policy))
+        super().__init__(sector_id='legal')
         self.contracts: Dict[str, Contract] = {}
         self.disputes: Dict[str, Dispute] = {}
         self.arbitrations: Dict[str, ArbitrationCase] = {}

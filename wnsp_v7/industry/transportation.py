@@ -232,39 +232,7 @@ class TransportationAdapter(IndustryAdapter):
     FREIGHT_RATE_PER_KG_KM = 0.01
     
     def __init__(self):
-        from .base import SectorPolicy
-        default_policy = {
-            'sector_id': 'transportation',
-            'sector_name': 'Transportation',
-            'version': '1.0.0',
-            'description': 'Lambda-backed transit and logistics',
-            'band_mappings': {
-                'PLANCK': {'min_energy_escrow_nxt': 10000, 'multi_party_required': True, 'quorum_percent': 90},
-                'YOCTO': {'min_energy_escrow_nxt': 1000, 'multi_party_required': True, 'quorum_percent': 75},
-                'ZEPTO': {'min_energy_escrow_nxt': 100, 'multi_party_required': True, 'quorum_percent': 51},
-                'ATTO': {'min_energy_escrow_nxt': 10, 'multi_party_required': False, 'quorum_percent': 0},
-                'FEMTO': {'min_energy_escrow_nxt': 1, 'multi_party_required': False, 'quorum_percent': 0},
-                'PICO': {'min_energy_escrow_nxt': 0.1, 'multi_party_required': False, 'quorum_percent': 0},
-                'NANO': {'min_energy_escrow_nxt': 0, 'multi_party_required': False, 'quorum_percent': 0}
-            },
-            'operations': [
-                {'operation_id': 'create_route', 'required_band': 'FEMTO', 'energy_cost_multiplier': 2.0, 'attestations_required': ['operator_license']},
-                {'operation_id': 'purchase_ticket', 'required_band': 'NANO', 'energy_cost_multiplier': 0.5, 'attestations_required': []},
-                {'operation_id': 'validate_ticket', 'required_band': 'NANO', 'energy_cost_multiplier': 0.1, 'attestations_required': []},
-                {'operation_id': 'start_journey', 'required_band': 'NANO', 'energy_cost_multiplier': 0.5, 'attestations_required': ['valid_ticket']},
-                {'operation_id': 'complete_journey', 'required_band': 'NANO', 'energy_cost_multiplier': 0.5, 'attestations_required': []},
-                {'operation_id': 'book_shipment', 'required_band': 'PICO', 'energy_cost_multiplier': 1.0, 'attestations_required': ['shipper_verification']},
-                {'operation_id': 'update_shipment', 'required_band': 'NANO', 'energy_cost_multiplier': 0.1, 'attestations_required': []},
-                {'operation_id': 'deliver_shipment', 'required_band': 'PICO', 'energy_cost_multiplier': 1.0, 'attestations_required': ['delivery_confirmation']},
-                {'operation_id': 'bhls_transit_pass', 'required_band': 'NANO', 'energy_cost_multiplier': 0.0, 'attestations_required': ['bhls_eligibility']}
-            ],
-            'constraints': {
-                'max_dominance_percent': 5,
-                'bhls_free_journeys': 60,
-                'max_shipment_weight_kg': 50000
-            }
-        }
-        super().__init__(policy=SectorPolicy(default_policy))
+        super().__init__(sector_id='transportation')
         self.routes: Dict[str, Route] = {}
         self.tickets: Dict[str, Ticket] = {}
         self.journeys: Dict[str, Journey] = {}

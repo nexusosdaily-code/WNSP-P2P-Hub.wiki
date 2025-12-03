@@ -206,39 +206,7 @@ class EducationAdapter(IndustryAdapter):
     PASSING_GRADE = 60.0
     
     def __init__(self):
-        from .base import SectorPolicy
-        default_policy = {
-            'sector_id': 'education',
-            'sector_name': 'Education',
-            'version': '1.0.0',
-            'description': 'Lambda-backed learning and credentialing',
-            'band_mappings': {
-                'PLANCK': {'min_energy_escrow_nxt': 10000, 'multi_party_required': True, 'quorum_percent': 90},
-                'YOCTO': {'min_energy_escrow_nxt': 1000, 'multi_party_required': True, 'quorum_percent': 75},
-                'ZEPTO': {'min_energy_escrow_nxt': 100, 'multi_party_required': True, 'quorum_percent': 51},
-                'ATTO': {'min_energy_escrow_nxt': 10, 'multi_party_required': False, 'quorum_percent': 0},
-                'FEMTO': {'min_energy_escrow_nxt': 1, 'multi_party_required': False, 'quorum_percent': 0},
-                'PICO': {'min_energy_escrow_nxt': 0.1, 'multi_party_required': False, 'quorum_percent': 0},
-                'NANO': {'min_energy_escrow_nxt': 0, 'multi_party_required': False, 'quorum_percent': 0}
-            },
-            'operations': [
-                {'operation_id': 'create_course', 'required_band': 'FEMTO', 'energy_cost_multiplier': 2.0, 'attestations_required': ['institution_verification']},
-                {'operation_id': 'enroll', 'required_band': 'NANO', 'energy_cost_multiplier': 0.5, 'attestations_required': ['identity_verification']},
-                {'operation_id': 'update_progress', 'required_band': 'NANO', 'energy_cost_multiplier': 0.1, 'attestations_required': []},
-                {'operation_id': 'complete_course', 'required_band': 'PICO', 'energy_cost_multiplier': 1.0, 'attestations_required': ['instructor_verification']},
-                {'operation_id': 'issue_credential', 'required_band': 'ATTO', 'energy_cost_multiplier': 5.0, 'attestations_required': ['institution_verification', 'completion_verification']},
-                {'operation_id': 'verify_credential', 'required_band': 'NANO', 'energy_cost_multiplier': 0.1, 'attestations_required': []},
-                {'operation_id': 'add_skill', 'required_band': 'PICO', 'energy_cost_multiplier': 0.5, 'attestations_required': ['skill_assessment']},
-                {'operation_id': 'transfer_credits', 'required_band': 'FEMTO', 'energy_cost_multiplier': 2.0, 'attestations_required': ['institution_agreement']},
-                {'operation_id': 'bhls_enroll', 'required_band': 'NANO', 'energy_cost_multiplier': 0.0, 'attestations_required': ['bhls_eligibility']}
-            ],
-            'constraints': {
-                'max_dominance_percent': 5,
-                'passing_grade': 60.0,
-                'max_credits_per_term': 21
-            }
-        }
-        super().__init__(policy=SectorPolicy(default_policy))
+        super().__init__(sector_id='education')
         self.courses: Dict[str, Course] = {}
         self.enrollments: Dict[str, Enrollment] = {}
         self.credentials: Dict[str, Credential] = {}

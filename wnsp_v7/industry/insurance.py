@@ -181,40 +181,7 @@ class InsuranceAdapter(IndustryAdapter):
     MIN_SOLVENCY_RATIO = 0.15
     
     def __init__(self):
-        from .base import SectorPolicy
-        default_policy = {
-            'sector_id': 'insurance',
-            'sector_name': 'Insurance',
-            'version': '1.0.0',
-            'description': 'Lambda-backed risk pooling with BHLS basic coverage',
-            'band_mappings': {
-                'PLANCK': {'min_energy_escrow_nxt': 10000, 'multi_party_required': True, 'quorum_percent': 90},
-                'YOCTO': {'min_energy_escrow_nxt': 1000, 'multi_party_required': True, 'quorum_percent': 75},
-                'ZEPTO': {'min_energy_escrow_nxt': 100, 'multi_party_required': True, 'quorum_percent': 51},
-                'ATTO': {'min_energy_escrow_nxt': 10, 'multi_party_required': False, 'quorum_percent': 0},
-                'FEMTO': {'min_energy_escrow_nxt': 1, 'multi_party_required': False, 'quorum_percent': 0},
-                'PICO': {'min_energy_escrow_nxt': 0.1, 'multi_party_required': False, 'quorum_percent': 0},
-                'NANO': {'min_energy_escrow_nxt': 0, 'multi_party_required': False, 'quorum_percent': 0}
-            },
-            'operations': [
-                {'operation_id': 'create_policy', 'required_band': 'FEMTO', 'energy_cost_multiplier': 2.0, 'attestations_required': ['identity_verification', 'risk_assessment']},
-                {'operation_id': 'pay_premium', 'required_band': 'NANO', 'energy_cost_multiplier': 0.5, 'attestations_required': []},
-                {'operation_id': 'submit_claim', 'required_band': 'PICO', 'energy_cost_multiplier': 1.0, 'attestations_required': ['evidence']},
-                {'operation_id': 'review_claim', 'required_band': 'FEMTO', 'energy_cost_multiplier': 2.0, 'attestations_required': ['adjuster_review']},
-                {'operation_id': 'approve_claim', 'required_band': 'ATTO', 'energy_cost_multiplier': 3.0, 'attestations_required': ['adjuster_approval']},
-                {'operation_id': 'deny_claim', 'required_band': 'FEMTO', 'energy_cost_multiplier': 1.5, 'attestations_required': ['denial_reason']},
-                {'operation_id': 'renew_policy', 'required_band': 'PICO', 'energy_cost_multiplier': 1.0, 'attestations_required': []},
-                {'operation_id': 'cancel_policy', 'required_band': 'PICO', 'energy_cost_multiplier': 1.0, 'attestations_required': ['holder_request']},
-                {'operation_id': 'actuarial_analysis', 'required_band': 'ATTO', 'energy_cost_multiplier': 5.0, 'attestations_required': ['actuary_certification']},
-                {'operation_id': 'reinsurance', 'required_band': 'ZEPTO', 'energy_cost_multiplier': 10.0, 'attestations_required': ['reinsurer_agreement']}
-            ],
-            'constraints': {
-                'max_dominance_percent': 5,
-                'min_solvency_ratio': 0.15,
-                'max_claim_to_coverage': 1.0
-            }
-        }
-        super().__init__(policy=SectorPolicy(default_policy))
+        super().__init__(sector_id='insurance')
         self.policies: Dict[str, Policy] = {}
         self.claims: Dict[str, Claim] = {}
         self.risk_pools: Dict[str, RiskPool] = {}

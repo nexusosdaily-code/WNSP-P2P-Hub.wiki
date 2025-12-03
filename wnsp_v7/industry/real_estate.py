@@ -233,39 +233,7 @@ class RealEstateAdapter(IndustryAdapter):
     MAX_LTV_RATIO = 0.8
     
     def __init__(self):
-        from .base import SectorPolicy
-        default_policy = {
-            'sector_id': 'real_estate',
-            'sector_name': 'Real Estate & Housing',
-            'version': '1.0.0',
-            'description': 'Lambda-backed property rights and transfers',
-            'band_mappings': {
-                'PLANCK': {'min_energy_escrow_nxt': 10000, 'multi_party_required': True, 'quorum_percent': 90},
-                'YOCTO': {'min_energy_escrow_nxt': 1000, 'multi_party_required': True, 'quorum_percent': 75},
-                'ZEPTO': {'min_energy_escrow_nxt': 100, 'multi_party_required': True, 'quorum_percent': 51},
-                'ATTO': {'min_energy_escrow_nxt': 10, 'multi_party_required': True, 'quorum_percent': 51},
-                'FEMTO': {'min_energy_escrow_nxt': 1, 'multi_party_required': False, 'quorum_percent': 0},
-                'PICO': {'min_energy_escrow_nxt': 0.1, 'multi_party_required': False, 'quorum_percent': 0},
-                'NANO': {'min_energy_escrow_nxt': 0, 'multi_party_required': False, 'quorum_percent': 0}
-            },
-            'operations': [
-                {'operation_id': 'register_property', 'required_band': 'ATTO', 'energy_cost_multiplier': 5.0, 'attestations_required': ['survey_certification', 'ownership_proof']},
-                {'operation_id': 'transfer_ownership', 'required_band': 'ATTO', 'energy_cost_multiplier': 5.0, 'attestations_required': ['seller_consent', 'buyer_verification', 'title_search']},
-                {'operation_id': 'create_lease', 'required_band': 'FEMTO', 'energy_cost_multiplier': 2.0, 'attestations_required': ['owner_consent', 'tenant_verification']},
-                {'operation_id': 'pay_rent', 'required_band': 'NANO', 'energy_cost_multiplier': 0.5, 'attestations_required': []},
-                {'operation_id': 'terminate_lease', 'required_band': 'PICO', 'energy_cost_multiplier': 1.0, 'attestations_required': ['termination_notice']},
-                {'operation_id': 'create_mortgage', 'required_band': 'ATTO', 'energy_cost_multiplier': 5.0, 'attestations_required': ['property_appraisal', 'credit_verification']},
-                {'operation_id': 'pay_mortgage', 'required_band': 'NANO', 'energy_cost_multiplier': 0.5, 'attestations_required': []},
-                {'operation_id': 'verify_title', 'required_band': 'NANO', 'energy_cost_multiplier': 0.1, 'attestations_required': []},
-                {'operation_id': 'bhls_housing', 'required_band': 'PICO', 'energy_cost_multiplier': 0.0, 'attestations_required': ['bhls_eligibility', 'income_verification']}
-            ],
-            'constraints': {
-                'max_dominance_percent': 5,
-                'max_ltv_ratio': 0.8,
-                'transfer_fee_rate': 0.02
-            }
-        }
-        super().__init__(policy=SectorPolicy(default_policy))
+        super().__init__(sector_id='real_estate')
         self.properties: Dict[str, Property] = {}
         self.leases: Dict[str, Lease] = {}
         self.mortgages: Dict[str, Mortgage] = {}

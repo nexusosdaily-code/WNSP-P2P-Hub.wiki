@@ -172,41 +172,7 @@ class BankingAdapter(IndustryAdapter):
     MAX_CREDIT_SCORE = 850
     
     def __init__(self):
-        from .base import SectorPolicy
-        default_policy = {
-            'sector_id': 'banking',
-            'sector_name': 'Banking & Finance',
-            'version': '1.0.0',
-            'description': 'Lambda-backed financial services with BHLS protection',
-            'band_mappings': {
-                'PLANCK': {'min_energy_escrow_nxt': 10000, 'multi_party_required': True, 'quorum_percent': 90},
-                'YOCTO': {'min_energy_escrow_nxt': 1000, 'multi_party_required': True, 'quorum_percent': 75},
-                'ZEPTO': {'min_energy_escrow_nxt': 100, 'multi_party_required': True, 'quorum_percent': 51},
-                'ATTO': {'min_energy_escrow_nxt': 10, 'multi_party_required': False, 'quorum_percent': 0},
-                'FEMTO': {'min_energy_escrow_nxt': 1, 'multi_party_required': False, 'quorum_percent': 0},
-                'PICO': {'min_energy_escrow_nxt': 0.1, 'multi_party_required': False, 'quorum_percent': 0},
-                'NANO': {'min_energy_escrow_nxt': 0, 'multi_party_required': False, 'quorum_percent': 0}
-            },
-            'operations': [
-                {'operation_id': 'open_account', 'required_band': 'PICO', 'energy_cost_multiplier': 1.0, 'attestations_required': ['identity_verification']},
-                {'operation_id': 'deposit', 'required_band': 'NANO', 'energy_cost_multiplier': 0.5, 'attestations_required': []},
-                {'operation_id': 'withdraw', 'required_band': 'PICO', 'energy_cost_multiplier': 1.0, 'attestations_required': ['account_ownership']},
-                {'operation_id': 'transfer', 'required_band': 'PICO', 'energy_cost_multiplier': 1.0, 'attestations_required': ['account_ownership']},
-                {'operation_id': 'apply_loan', 'required_band': 'FEMTO', 'energy_cost_multiplier': 2.0, 'attestations_required': ['identity_verification', 'income_verification']},
-                {'operation_id': 'disburse_loan', 'required_band': 'ATTO', 'energy_cost_multiplier': 3.0, 'attestations_required': ['loan_approval', 'collateral_verification']},
-                {'operation_id': 'repay_loan', 'required_band': 'PICO', 'energy_cost_multiplier': 1.0, 'attestations_required': []},
-                {'operation_id': 'send_remittance', 'required_band': 'FEMTO', 'energy_cost_multiplier': 1.5, 'attestations_required': ['identity_verification', 'aml_check']},
-                {'operation_id': 'earn_interest', 'required_band': 'NANO', 'energy_cost_multiplier': 0.1, 'attestations_required': []},
-                {'operation_id': 'close_account', 'required_band': 'PICO', 'energy_cost_multiplier': 1.0, 'attestations_required': ['account_ownership']}
-            ],
-            'constraints': {
-                'max_dominance_percent': 5,
-                'bhls_floor_nxt': 1150,
-                'max_single_transfer_nxt': 1000000,
-                'max_loan_to_value': 0.8
-            }
-        }
-        super().__init__(policy=SectorPolicy(default_policy))
+        super().__init__(sector_id='banking')
         self.accounts: Dict[str, Account] = {}
         self.loans: Dict[str, Loan] = {}
         self.remittances: Dict[str, Remittance] = {}
