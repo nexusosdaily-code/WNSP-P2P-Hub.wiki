@@ -1,13 +1,13 @@
 # Morning Push Checklist
 
-## Your Repository
-**Target:** `https://github.com/nexusosdaily-code/WNSP-P2P-Hub.git`
+## Your Repository (WIKI)
+**Target:** `https://github.com/nexusosdaily-code/WNSP-P2P-Hub.wiki.git`
 
 ---
 
 ## Step 1: Update Remote with Fresh Token
 ```bash
-git remote set-url wnsp-hub "https://x-access-token:${GITHUB_TOKEN}@github.com/nexusosdaily-code/WNSP-P2P-Hub.git"
+git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/nexusosdaily-code/WNSP-P2P-Hub.wiki.git"
 ```
 
 ## Step 2: Clear Any Lock File (if needed)
@@ -17,12 +17,12 @@ rm -f .git/index.lock
 
 ## Step 3: Pull First (GitHub requires this)
 ```bash
-git pull wnsp-hub main --no-rebase
+git pull origin main --no-rebase
 ```
 
 ## Step 4: Add, Commit, Push
 ```bash
-git add -A && git commit -m "Governance framework v1.0.0 - Fork Covenant established" && git push wnsp-hub main
+git add -A && git commit -m "Governance framework v1.0.0 - Fork Covenant established" && git push origin main
 ```
 
 ---
@@ -31,10 +31,8 @@ git add -A && git commit -m "Governance framework v1.0.0 - Fork Covenant establi
 
 Try force push (only if you're sure your local is correct):
 ```bash
-git push wnsp-hub main --force
+git push origin main --force
 ```
-
-Or from desktop, use GitHub Desktop app to push.
 
 ---
 
@@ -86,5 +84,5 @@ Forks that violate these requirements must NOT use the "NexusOS" name.
 
 ---
 
-**Repository:** https://github.com/nexusosdaily-code/WNSP-P2P-Hub
+**Repository:** https://github.com/nexusosdaily-code/WNSP-P2P-Hub.wiki.git
 **Branch:** main
