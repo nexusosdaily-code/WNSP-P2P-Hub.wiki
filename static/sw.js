@@ -7,23 +7,33 @@
  * Priority caching for BHLS distributions.
  */
 
-const CACHE_NAME = 'nexusos-v1';
-const API_CACHE = 'nexusos-api-v1';
+const CACHE_NAME = 'nexusos-v2';
+const API_CACHE = 'nexusos-api-v2';
 const OFFLINE_QUEUE = 'nexusos-offline-queue';
 
 const STATIC_ASSETS = [
   '/',
+  '/pwa',
   '/static/manifest.json',
   '/static/css/mobile.css',
   '/static/js/app.js',
   '/static/icons/icon-192.png',
-  '/static/icons/icon-512.png'
+  '/static/icons/icon-512.png',
+  '/static/pwa.html'
 ];
 
 const API_ENDPOINTS = [
+  '/api',
   '/api/status',
   '/api/health/programs',
-  '/api/bhls/status'
+  '/api/bhls/status',
+  '/api/dex/pools',
+  '/api/governance/constitution',
+  '/api/sectors',
+  '/api/curriculum/stats',
+  '/api/curriculum/grades',
+  '/api/physics/lambda',
+  '/api/system/readiness'
 ];
 
 self.addEventListener('install', (event) => {

@@ -14,7 +14,8 @@ GPL v3.0 License — Community Owned, Physics Governed
 
 from fastapi import FastAPI, HTTPException, Header, Depends
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, HTMLResponse, FileResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 from typing import Optional, List, Dict, Any
 from datetime import datetime
@@ -35,6 +36,8 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+app.mount("/static", StaticFiles(directory="static"), name="static")
 
 BHLS_MONTHLY_FLOOR = 1150
 PLANCK_CONSTANT = 6.62607015e-34
@@ -121,13 +124,37 @@ def calculate_lambda_mass(amount_nxt: float) -> float:
 
 @app.get("/")
 async def root():
+    """Serve PWA or API info."""
+    return FileResponse("static/pwa.html")
+
+
+@app.get("/pwa")
+async def pwa_app():
+    """Serve PWA application."""
+    return FileResponse("static/pwa.html")
+
+
+@app.get("/api")
+async def api_info():
     """API health check."""
     return {
         "api": "NexusOS Mobile API",
-        "version": "1.0.0",
+        "version": "2.0.0",
         "status": "online",
         "bhls_floor": BHLS_MONTHLY_FLOOR,
-        "timestamp": datetime.now().isoformat()
+        "timestamp": datetime.now().isoformat(),
+        "endpoints": {
+            "wallet": "/api/wallet/*",
+            "bhls": "/api/bhls/*",
+            "mesh": "/api/mesh/*",
+            "health": "/api/health/*",
+            "dex": "/api/dex/*",
+            "governance": "/api/governance/*",
+            "curriculum": "/api/curriculum/*",
+            "sectors": "/api/sectors/*",
+            "physics": "/api/physics/*",
+            "system": "/api/system/*"
+        }
     }
 
 
@@ -469,6 +496,479 @@ async def community_info(community_id: str):
         "mesh_nodes": len(nodes),
         "online_nodes": sum(1 for n in nodes if n.get("online", False)),
         "total_bhls_monthly": sum(m.get("bhls_amount", BHLS_MONTHLY_FLOOR) for m in members)
+    }
+
+
+# ============================================
+# CURRICULUM API ENDPOINTS
+# ============================================
+
+@app.get("/api/curriculum/stats")
+async def curriculum_stats():
+    """Get curriculum statistics."""
+    try:
+        from wnsp_v7.curriculum import WNSPCurriculum
+        curriculum = WNSPCurriculum()
+        return curriculum.get_curriculum_stats()
+    except Exception as e:
+        return {"error": str(e)}
+
+
+@app.get("/api/curriculum/grades")
+async def curriculum_grades():
+    """Get all grade levels."""
+    try:
+        from wnsp_v7.curriculum import WNSPCurriculum, GradeLevel
+        curriculum = WNSPCurriculum()
+        grades = []
+        for grade in GradeLevel:
+            path = curriculum.get_curriculum_path(grade)
+            if path:
+                grades.append(path)
+        return {"grades": grades}
+    except Exception as e:
+        return {"error": str(e)}
+
+
+@app.get("/api/curriculum/lessons/{grade}")
+async def curriculum_lessons(grade: str):
+    """Get lessons for a grade level."""
+    try:
+        from wnsp_v7.curriculum import WNSPCurriculum, GradeLevel
+        curriculum = WNSPCurriculum()
+        grade_level = GradeLevel(grade)
+        lessons = curriculum.get_all_lessons(grade_level)
+        return {"grade": grade, "lessons": lessons}
+    except Exception as e:
+        return {"error": str(e)}
+
+
+@app.post("/api/curriculum/enroll")
+async def curriculum_enroll(student_id: str, grade: str):
+    """Enroll student in curriculum."""
+    try:
+        from wnsp_v7.curriculum import WNSPCurriculum, GradeLevel
+        curriculum = WNSPCurriculum()
+        grade_level = GradeLevel(grade)
+        student = curriculum.enroll_student(student_id, grade_level)
+        return {
+            "success": True,
+            "student_id": student_id,
+            "grade": grade,
+            "enrolled_at": student.enrolled_at.isoformat()
+        }
+    except Exception as e:
+        return {"error": str(e)}
+
+
+@app.post("/api/curriculum/complete-lesson")
+async def complete_lesson(student_id: str, lesson_id: str):
+    """Mark lesson as complete."""
+    try:
+        from wnsp_v7.curriculum import WNSPCurriculum
+        curriculum = WNSPCurriculum()
+        success = curriculum.complete_lesson(student_id, lesson_id)
+        if success:
+            progress = curriculum.get_student_progress(student_id)
+            return {"success": True, "progress": progress}
+        return {"success": False, "error": "Could not complete lesson"}
+    except Exception as e:
+        return {"error": str(e)}
+
+
+# ============================================
+# DEX API ENDPOINTS
+# ============================================
+
+_dex_pools: Dict[str, Dict] = {
+    "NXT-USDC": {"token_a": "NXT", "token_b": "USDC", "reserve_a": 1000000, "reserve_b": 500000, "fee": 0.003},
+    "NXT-ETH": {"token_a": "NXT", "token_b": "ETH", "reserve_a": 500000, "reserve_b": 250, "fee": 0.003}
+}
+
+
+@app.get("/api/dex/pools")
+async def dex_pools():
+    """Get all liquidity pools."""
+    pools = []
+    for pool_id, data in _dex_pools.items():
+        price = data["reserve_b"] / data["reserve_a"] if data["reserve_a"] > 0 else 0
+        pools.append({
+            "pool_id": pool_id,
+            **data,
+            "price": price,
+            "tvl_nxt": data["reserve_a"] * 2
+        })
+    return {"pools": pools}
+
+
+@app.get("/api/dex/pool/{pool_id}")
+async def dex_pool_info(pool_id: str):
+    """Get pool information."""
+    if pool_id not in _dex_pools:
+        raise HTTPException(status_code=404, detail="Pool not found")
+    
+    data = _dex_pools[pool_id]
+    price = data["reserve_b"] / data["reserve_a"] if data["reserve_a"] > 0 else 0
+    
+    return {
+        "pool_id": pool_id,
+        **data,
+        "price": price,
+        "lambda_mass": calculate_lambda_mass(data["reserve_a"])
+    }
+
+
+@app.post("/api/dex/quote")
+async def dex_quote(pool_id: str, token_in: str, amount_in: float):
+    """Get swap quote using E=hf physics."""
+    if pool_id not in _dex_pools:
+        raise HTTPException(status_code=404, detail="Pool not found")
+    
+    pool = _dex_pools[pool_id]
+    fee = pool["fee"]
+    
+    if token_in == pool["token_a"]:
+        reserve_in = pool["reserve_a"]
+        reserve_out = pool["reserve_b"]
+    else:
+        reserve_in = pool["reserve_b"]
+        reserve_out = pool["reserve_a"]
+    
+    amount_in_with_fee = amount_in * (1 - fee)
+    amount_out = (reserve_out * amount_in_with_fee) / (reserve_in + amount_in_with_fee)
+    
+    frequency = 5e14
+    swap_lambda = PLANCK_CONSTANT * frequency * amount_in / (SPEED_OF_LIGHT ** 2)
+    
+    return {
+        "pool_id": pool_id,
+        "token_in": token_in,
+        "amount_in": amount_in,
+        "amount_out": amount_out,
+        "fee": amount_in * fee,
+        "price_impact": (amount_in / reserve_in) * 100,
+        "lambda_mass": swap_lambda
+    }
+
+
+@app.post("/api/dex/swap")
+async def dex_swap(pool_id: str, wallet_id: str, token_in: str, amount_in: float):
+    """Execute swap using E=hf physics."""
+    if pool_id not in _dex_pools:
+        raise HTTPException(status_code=404, detail="Pool not found")
+    
+    if wallet_id not in _wallets:
+        raise HTTPException(status_code=404, detail="Wallet not found")
+    
+    pool = _dex_pools[pool_id]
+    fee = pool["fee"]
+    
+    if token_in == pool["token_a"]:
+        reserve_in = pool["reserve_a"]
+        reserve_out = pool["reserve_b"]
+    else:
+        reserve_in = pool["reserve_b"]
+        reserve_out = pool["reserve_a"]
+    
+    amount_in_with_fee = amount_in * (1 - fee)
+    amount_out = (reserve_out * amount_in_with_fee) / (reserve_in + amount_in_with_fee)
+    
+    if token_in == pool["token_a"]:
+        pool["reserve_a"] += amount_in
+        pool["reserve_b"] -= amount_out
+    else:
+        pool["reserve_b"] += amount_in
+        pool["reserve_a"] -= amount_out
+    
+    return {
+        "success": True,
+        "pool_id": pool_id,
+        "token_in": token_in,
+        "amount_in": amount_in,
+        "token_out": pool["token_b"] if token_in == pool["token_a"] else pool["token_a"],
+        "amount_out": amount_out,
+        "lambda_mass": calculate_lambda_mass(amount_in),
+        "timestamp": datetime.now().isoformat()
+    }
+
+
+# ============================================
+# GOVERNANCE API ENDPOINTS
+# ============================================
+
+_proposals: Dict[str, Dict] = {}
+_votes: Dict[str, List[Dict]] = {}
+
+
+@app.get("/api/governance/constitution")
+async def governance_constitution():
+    """Get constitutional clauses."""
+    return {
+        "constitution": {
+            "C-0001": {
+                "name": "Non-Dominance",
+                "text": "No single entity may accumulate more than 5% of total network authority without PLANCK-level consensus.",
+                "authority_level": "PLANCK",
+                "protected": True
+            },
+            "C-0002": {
+                "name": "Immutable Rights",
+                "text": "Fundamental human rights are protected at YOCTO authority level and cannot be revoked by any governance decision below PLANCK.",
+                "authority_level": "YOCTO",
+                "protected": True
+            },
+            "C-0003": {
+                "name": "Energy-Backed Validity",
+                "text": "All system actions must be backed by proportional energy escrow. The laws of physics are the ultimate arbiter.",
+                "authority_level": "ALL",
+                "protected": True
+            }
+        },
+        "bhls_floor": BHLS_MONTHLY_FLOOR,
+        "spectral_bands": ["NANO", "PICO", "FEMTO", "ATTO", "ZEPTO", "YOCTO", "PLANCK"]
+    }
+
+
+@app.get("/api/governance/proposals")
+async def governance_proposals():
+    """Get all governance proposals."""
+    return {"proposals": list(_proposals.values())}
+
+
+@app.post("/api/governance/propose")
+async def governance_propose(
+    proposer_id: str,
+    title: str,
+    description: str,
+    authority_level: str = "ZEPTO"
+):
+    """Create governance proposal."""
+    proposal_id = hashlib.sha256(f"{proposer_id}:{title}:{time.time()}".encode()).hexdigest()[:12]
+    
+    escrow_required = {
+        "NANO": 0.01, "PICO": 0.1, "FEMTO": 1, "ATTO": 10,
+        "ZEPTO": 100, "YOCTO": 1000, "PLANCK": 10000
+    }.get(authority_level, 100)
+    
+    _proposals[proposal_id] = {
+        "proposal_id": proposal_id,
+        "proposer_id": proposer_id,
+        "title": title,
+        "description": description,
+        "authority_level": authority_level,
+        "escrow_required": escrow_required,
+        "status": "active",
+        "votes_for": 0,
+        "votes_against": 0,
+        "created_at": datetime.now().isoformat(),
+        "lambda_mass": calculate_lambda_mass(escrow_required)
+    }
+    
+    _votes[proposal_id] = []
+    
+    return _proposals[proposal_id]
+
+
+@app.post("/api/governance/vote")
+async def governance_vote(proposal_id: str, voter_id: str, vote: bool, stake: float = 1.0):
+    """Vote on proposal."""
+    if proposal_id not in _proposals:
+        raise HTTPException(status_code=404, detail="Proposal not found")
+    
+    proposal = _proposals[proposal_id]
+    
+    vote_record = {
+        "voter_id": voter_id,
+        "vote": vote,
+        "stake": stake,
+        "lambda_mass": calculate_lambda_mass(stake),
+        "timestamp": datetime.now().isoformat()
+    }
+    
+    _votes[proposal_id].append(vote_record)
+    
+    if vote:
+        proposal["votes_for"] += stake
+    else:
+        proposal["votes_against"] += stake
+    
+    return {
+        "success": True,
+        "proposal_id": proposal_id,
+        "vote": "for" if vote else "against",
+        "stake": stake,
+        "total_for": proposal["votes_for"],
+        "total_against": proposal["votes_against"]
+    }
+
+
+# ============================================
+# SECTOR API ENDPOINTS
+# ============================================
+
+@app.get("/api/sectors")
+async def list_sectors():
+    """List all industry sectors."""
+    import os
+    import json
+    
+    sectors = []
+    policy_dir = "sector_policies"
+    
+    if os.path.exists(policy_dir):
+        for filename in os.listdir(policy_dir):
+            if filename.endswith('.json'):
+                try:
+                    with open(os.path.join(policy_dir, filename)) as f:
+                        policy = json.load(f)
+                        sectors.append({
+                            "sector_id": policy.get("sector_id"),
+                            "sector_name": policy.get("sector_name"),
+                            "version": policy.get("version"),
+                            "description": policy.get("description", "")[:100]
+                        })
+                except:
+                    pass
+    
+    return {"sectors": sectors, "total": len(sectors)}
+
+
+@app.get("/api/sectors/{sector_id}")
+async def get_sector(sector_id: str):
+    """Get sector policy details."""
+    import json
+    
+    policy_path = f"sector_policies/{sector_id}.json"
+    
+    try:
+        with open(policy_path) as f:
+            policy = json.load(f)
+            return policy
+    except FileNotFoundError:
+        raise HTTPException(status_code=404, detail="Sector not found")
+
+
+@app.get("/api/sectors/{sector_id}/operations")
+async def get_sector_operations(sector_id: str):
+    """Get available operations for sector."""
+    import json
+    
+    policy_path = f"sector_policies/{sector_id}.json"
+    
+    try:
+        with open(policy_path) as f:
+            policy = json.load(f)
+            return {
+                "sector_id": sector_id,
+                "operations": policy.get("operations", {}),
+                "band_mappings": policy.get("band_mappings", {})
+            }
+    except FileNotFoundError:
+        raise HTTPException(status_code=404, detail="Sector not found")
+
+
+# ============================================
+# LAMBDA PHYSICS API ENDPOINTS
+# ============================================
+
+@app.get("/api/physics/lambda")
+async def physics_lambda_info():
+    """Get Lambda Boson physics information."""
+    return {
+        "lambda_boson": {
+            "equation": "Λ = hf/c²",
+            "description": "Mass-equivalent of oscillation",
+            "derivation": {
+                "planck": "E = hf (energy from frequency)",
+                "einstein": "E = mc² (mass-energy equivalence)",
+                "combined": "hf = mc² → m = hf/c²"
+            }
+        },
+        "constants": {
+            "planck_constant": PLANCK_CONSTANT,
+            "speed_of_light": SPEED_OF_LIGHT,
+            "bhls_floor_nxt": BHLS_MONTHLY_FLOOR
+        },
+        "spectral_bands": {
+            "NANO": {"authority": "Sensor/Micro", "min_escrow": 0.01},
+            "PICO": {"authority": "Standard", "min_escrow": 0.1},
+            "FEMTO": {"authority": "Contract", "min_escrow": 1},
+            "ATTO": {"authority": "Consensus", "min_escrow": 10},
+            "ZEPTO": {"authority": "Economic", "min_escrow": 100},
+            "YOCTO": {"authority": "Governance", "min_escrow": 1000},
+            "PLANCK": {"authority": "Constitutional", "min_escrow": 10000}
+        }
+    }
+
+
+@app.post("/api/physics/calculate-lambda")
+async def calculate_lambda(frequency: float = 5e14, cycles: int = 1):
+    """Calculate Lambda mass for given frequency."""
+    energy = PLANCK_CONSTANT * frequency * cycles
+    lambda_mass = energy / (SPEED_OF_LIGHT ** 2)
+    
+    return {
+        "frequency_hz": frequency,
+        "cycles": cycles,
+        "energy_joules": energy,
+        "lambda_mass_kg": lambda_mass,
+        "equation": f"Λ = ({PLANCK_CONSTANT:.2e} × {frequency:.2e} × {cycles}) / ({SPEED_OF_LIGHT}²)"
+    }
+
+
+# ============================================
+# SYSTEM STATUS ENDPOINTS
+# ============================================
+
+@app.get("/api/system/readiness")
+async def system_readiness():
+    """Check system plugin readiness."""
+    components = {}
+    
+    try:
+        from wnsp_v7.substrate_coordinator import SubstrateCoordinator
+        SubstrateCoordinator()
+        components["substrate"] = True
+    except:
+        components["substrate"] = False
+    
+    try:
+        from wnsp_v7.curriculum import WNSPCurriculum
+        WNSPCurriculum()
+        components["curriculum"] = True
+    except:
+        components["curriculum"] = False
+    
+    try:
+        from ghostdag_core import GhostDAGEngine
+        GhostDAGEngine()
+        components["ghostdag"] = True
+    except:
+        components["ghostdag"] = False
+    
+    try:
+        from governance.enforcer import ConstitutionalEnforcer
+        ConstitutionalEnforcer()
+        components["constitution"] = True
+    except:
+        components["constitution"] = False
+    
+    try:
+        from nexus_ai_governance import NexusAIGovernance
+        NexusAIGovernance()
+        components["ai_governance"] = True
+    except:
+        components["ai_governance"] = False
+    
+    ready_count = sum(1 for v in components.values() if v)
+    total_count = len(components)
+    
+    return {
+        "components": components,
+        "ready": ready_count,
+        "total": total_count,
+        "percentage": (ready_count / total_count) * 100,
+        "status": "MAINNET_READY" if ready_count >= total_count - 1 else "NEEDS_WORK"
     }
 
 

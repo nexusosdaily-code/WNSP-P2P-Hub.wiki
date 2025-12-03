@@ -262,6 +262,62 @@ function storeWallet(walletId) {
   localStorage.setItem('nexus_wallet_id', walletId);
 }
 
+async function getDEXPools() {
+  return apiCall('/dex/pools');
+}
+
+async function getDEXQuote(poolId, tokenIn, amountIn) {
+  return apiCall(`/dex/quote?pool_id=${poolId}&token_in=${tokenIn}&amount_in=${amountIn}`, {
+    method: 'POST'
+  });
+}
+
+async function executeDEXSwap(poolId, walletId, tokenIn, amountIn) {
+  return apiCall(`/dex/swap?pool_id=${poolId}&wallet_id=${walletId}&token_in=${tokenIn}&amount_in=${amountIn}`, {
+    method: 'POST'
+  });
+}
+
+async function getConstitution() {
+  return apiCall('/governance/constitution');
+}
+
+async function getProposals() {
+  return apiCall('/governance/proposals');
+}
+
+async function createProposal(proposerId, title, description, authorityLevel = 'ZEPTO') {
+  return apiCall(`/governance/propose?proposer_id=${proposerId}&title=${encodeURIComponent(title)}&description=${encodeURIComponent(description)}&authority_level=${authorityLevel}`, {
+    method: 'POST'
+  });
+}
+
+async function voteOnProposal(proposalId, voterId, vote, stake = 1.0) {
+  return apiCall(`/governance/vote?proposal_id=${proposalId}&voter_id=${voterId}&vote=${vote}&stake=${stake}`, {
+    method: 'POST'
+  });
+}
+
+async function getSectors() {
+  return apiCall('/sectors');
+}
+
+async function getCurriculumStats() {
+  return apiCall('/curriculum/stats');
+}
+
+async function getCurriculumGrades() {
+  return apiCall('/curriculum/grades');
+}
+
+async function getLambdaPhysics() {
+  return apiCall('/physics/lambda');
+}
+
+async function getSystemReadiness() {
+  return apiCall('/system/readiness');
+}
+
 window.NexusOS = {
   init: initApp,
   api: apiCall,
@@ -282,6 +338,30 @@ window.NexusOS = {
   },
   health: {
     getPrograms: getHealthPrograms
+  },
+  dex: {
+    getPools: getDEXPools,
+    getQuote: getDEXQuote,
+    swap: executeDEXSwap
+  },
+  governance: {
+    getConstitution,
+    getProposals,
+    propose: createProposal,
+    vote: voteOnProposal
+  },
+  sectors: {
+    list: getSectors
+  },
+  curriculum: {
+    getStats: getCurriculumStats,
+    getGrades: getCurriculumGrades
+  },
+  physics: {
+    getLambda: getLambdaPhysics
+  },
+  system: {
+    getReadiness: getSystemReadiness
   },
   utils: {
     generateDeviceId,
