@@ -131,12 +131,15 @@ Fork Name: _____________________________
 
 ### Proposal Categories
 
-| Category | Authority Required | Examples |
-|----------|-------------------|----------|
-| **Minor** | ATTO consensus | Bug fixes, optimizations |
-| **Standard** | ZEPTO consensus | New features, API changes |
-| **Major** | YOCTO consensus | Spectral band changes, new clauses |
-| **Constitutional** | PLANCK consensus | Clause modifications, BHLS changes |
+| Category | Authority Required | Voting Period | Examples |
+|----------|-------------------|---------------|----------|
+| **Micro** | ATTO consensus | 3 days | Typos, documentation |
+| **Minor** | ATTO consensus | 7 days | Bug fixes, optimizations |
+| **Standard** | ZEPTO consensus | 14 days | New features, API changes |
+| **Major** | YOCTO consensus | 30 days | Spectral band changes, new clauses |
+| **Constitutional** | PLANCK consensus | 90 days | Clause modifications, BHLS changes |
+
+**Note:** See UPGRADE_PROTOCOL.md for full upgrade lifecycle details.
 
 ### Upgrade Lifecycle
 
@@ -206,10 +209,81 @@ Governance authority is earned through:
 
 ---
 
+## Mainline Definition
+
+### WNSP v7.x IS THE MAINLINE
+
+The canonical NexusOS implementation is:
+
+```
+Repository: github.com/nexusosdaily-code/WNSP-P2P-Hub
+Branch:     main
+Version:    WNSP v7.x
+Status:     MAINNET READY (December 2024)
+```
+
+### Mainline Characteristics
+
+The mainline includes:
+- ✅ 7-band spectral authority (NANO → PLANCK)
+- ✅ Lambda Boson substrate (Λ = hf/c²)
+- ✅ Constitutional enforcement active
+- ✅ BHLS floor at 1,150 NXT/month
+- ✅ Layer 1 blockchain + Layer 2 DEX
+- ✅ Full PWA + Mobile API
+- ✅ GPL v3.0 license
+
+---
+
+## Derivative Branches
+
+### Recognized Derivative Types
+
+| Type | Description | Naming Convention |
+|------|-------------|-------------------|
+| **Geographic** | Regional implementations | NexusOS-[Region] |
+| **Sector** | Industry-specific (Healthcare, Education, etc.) | NexusOS-[Sector] |
+| **Academic** | Research and education focused | NexusOS-Academic |
+| **Community** | Community-driven innovations | NexusOS-Community-[Name] |
+| **Experimental** | R&D and testing branches | NexusOS-Experimental-[Name] |
+
+### Derivative Requirements
+
+All derivatives claiming NexusOS compatibility MUST:
+
+1. **Track mainline** — Stay within 2 minor versions of mainline
+2. **Contribute upstream** — Share significant improvements with mainline
+3. **Participate** — Engage in governance discussions
+4. **Report vulnerabilities** — Disclose security issues to mainline first
+5. **Pass compliance tests** — Run constitutional enforcer regularly
+
+### Incompatible Derivatives
+
+Projects that modify fundamental physics or remove clauses:
+- ❌ MUST NOT use "NexusOS" name
+- ❌ MUST NOT claim compatibility
+- ✅ MAY credit NexusOS as inspiration
+- ✅ MUST create distinct branding
+
+---
+
+## Related Documents
+
+| Document | Purpose |
+|----------|---------|
+| [GOVERNANCE.md](GOVERNANCE.md) | Master governance framework |
+| [FORK_COVENANT.md](FORK_COVENANT.md) | Detailed forking conditions |
+| [VERSIONING.md](VERSIONING.md) | Version policy & mainline definition |
+| [UPGRADE_PROTOCOL.md](UPGRADE_PROTOCOL.md) | Protocol upgrade rules |
+| [constitution.json](constitution.json) | Machine-readable constitutional clauses |
+
+---
+
 ## Changelog
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.1.0 | Dec 2024 | Added mainline definition, derivative branches, related documents |
 | 1.0.0 | Dec 2024 | Initial Developer Council framework |
 
 ---

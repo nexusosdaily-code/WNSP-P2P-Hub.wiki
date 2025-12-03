@@ -835,6 +835,187 @@ async def governance_vote(proposal_id: str, voter_id: str, vote: bool, stake: fl
     }
 
 
+@app.get("/api/governance/framework")
+async def governance_framework():
+    """Get complete governance framework."""
+    return {
+        "version": "1.0.0",
+        "effective_date": "2024-12-03",
+        "status": "MAINNET_CANONICAL",
+        "documents": {
+            "governance": "/api/governance/framework",
+            "developer_council": "/api/governance/council",
+            "fork_covenant": "/api/governance/fork-covenant",
+            "versioning": "/api/governance/versioning",
+            "upgrade_protocol": "/api/governance/upgrade-protocol",
+            "constitution": "/api/governance/constitution"
+        },
+        "physics_foundation": {
+            "equation": "Λ = hf/c²",
+            "description": "Lambda Boson - mass-equivalent of oscillation",
+            "immutable": True,
+            "note": "Lambda is an engineered informational mode of EM field, NOT Zero-Point Energy"
+        },
+        "constitutional_clauses": [
+            {"id": "C-0001", "name": "Non-Dominance", "protection": "No entity >5% authority without PLANCK consensus"},
+            {"id": "C-0002", "name": "Immutable Rights", "protection": "Basic rights protected at YOCTO level"},
+            {"id": "C-0003", "name": "Energy-Backed Validity", "protection": "All actions require proportional energy escrow"}
+        ],
+        "bhls_floor": {
+            "monthly_nxt": BHLS_MONTHLY_FLOOR,
+            "immutable_minimum": True,
+            "direction_constraint": "upward_only"
+        },
+        "mainline": {
+            "version": "WNSP v7.x",
+            "repository": "github.com/nexusosdaily-code/WNSP-P2P-Hub",
+            "branch": "main",
+            "status": "MAINNET_READY"
+        }
+    }
+
+
+@app.get("/api/governance/fork-covenant")
+async def fork_covenant():
+    """Get fork covenant and compatibility requirements."""
+    return {
+        "version": "1.0.0",
+        "title": "NexusOS Fork Covenant",
+        "binding": True,
+        "compatible_fork_requirements": [
+            {"requirement": "Preserve Lambda Boson physics (Λ = hf/c²)", "mandatory": True},
+            {"requirement": "Implement all three constitutional clauses", "mandatory": True},
+            {"requirement": "Maintain BHLS floor at or above 1,150 NXT/month", "mandatory": True},
+            {"requirement": "Use 7-band spectral authority (NANO → PLANCK)", "mandatory": True},
+            {"requirement": "Include GPL v3.0 license", "mandatory": True},
+            {"requirement": "Credit original NexusOS project", "mandatory": True},
+            {"requirement": "Pass constitutional enforcer tests", "mandatory": True}
+        ],
+        "fork_naming": {
+            "compatible": "May use 'NexusOS-[Name]' or 'NexusOS [Modifier]'",
+            "experimental": "Must use 'NexusOS-Experimental-[Name]'",
+            "incompatible": "MUST NOT use 'NexusOS' name"
+        },
+        "derivative_types": [
+            {"type": "Geographic", "naming": "NexusOS-[Region]", "example": "NexusOS-Mars"},
+            {"type": "Sector", "naming": "NexusOS-[Sector]", "example": "NexusOS-Healthcare"},
+            {"type": "Academic", "naming": "NexusOS-Academic", "example": "NexusOS-Academic"},
+            {"type": "Community", "naming": "NexusOS-Community-[Name]", "example": "NexusOS-Community-DAO"},
+            {"type": "Experimental", "naming": "NexusOS-Experimental-[Name]", "example": "NexusOS-Experimental-v8"}
+        ],
+        "derivative_requirements": [
+            {"requirement": "Track mainline releases (within 2 minor versions)", "mandatory": True},
+            {"requirement": "Contribute significant improvements upstream", "mandatory": True},
+            {"requirement": "Participate in governance discussions", "mandatory": True},
+            {"requirement": "Report security vulnerabilities to mainline first", "mandatory": True},
+            {"requirement": "Pass compliance tests regularly", "mandatory": True}
+        ],
+        "bhls_authority": "PLANCK consensus required for all BHLS changes (increases only)",
+        "violations": {
+            "first": "Warning + 30-day remedy period",
+            "second": "Compatibility revoked",
+            "continued": "Community action"
+        }
+    }
+
+
+@app.get("/api/governance/versioning")
+async def versioning_policy():
+    """Get version policy and mainline definition."""
+    return {
+        "version": "1.0.0",
+        "mainline": {
+            "name": "WNSP v7.x",
+            "repository": "github.com/nexusosdaily-code/WNSP-P2P-Hub",
+            "branch": "main",
+            "status": "MAINNET_READY",
+            "features": [
+                "7-band spectral authority (NANO → PLANCK)",
+                "Lambda Boson substrate (Λ = hf/c²)",
+                "Constitutional enforcement",
+                "BHLS floor @ 1,150 NXT/month",
+                "Layer 1 blockchain + Layer 2 DEX",
+                "Full PWA + Mobile API",
+                "GPL v3.0 license"
+            ]
+        },
+        "versioning_scheme": {
+            "format": "MAJOR.MINOR.PATCH[-MODIFIER]",
+            "major": {"changes": "Spectral band or constitutional changes", "authority": "PLANCK", "category": "Constitutional", "voting_days": 90},
+            "minor": {"changes": "New features, API additions", "authority": "ZEPTO", "category": "Standard", "voting_days": 14},
+            "patch": {"changes": "Bug fixes, optimizations", "authority": "ATTO", "category": "Minor", "voting_days": 7}
+        },
+        "modifiers": [
+            {"name": "alpha", "meaning": "Experimental, unstable"},
+            {"name": "beta", "meaning": "Feature complete, testing"},
+            {"name": "rc", "meaning": "Release candidate"},
+            {"name": "mainnet", "meaning": "Production ready"}
+        ],
+        "version_history": [
+            {"version": "v7.x", "date": "2024", "status": "MAINLINE", "notes": "Lambda Boson substrate"},
+            {"version": "v6.x", "date": "2024", "status": "Archived", "notes": "Constitutional framework"},
+            {"version": "v5.x", "date": "2024", "status": "Archived", "notes": "PoSPECTRUM consensus"}
+        ],
+        "lts_policy": {
+            "current_lts": "v7.x",
+            "support_until": "Until v9.0 + 12 months",
+            "legacy_v6": "December 2025"
+        }
+    }
+
+
+@app.get("/api/governance/upgrade-protocol")
+async def upgrade_protocol():
+    """Get protocol upgrade rules."""
+    return {
+        "version": "1.0.0",
+        "upgrade_categories": [
+            {"category": "Micro", "authority": "ATTO", "voting_period_days": 3, "examples": ["Typos", "Documentation"]},
+            {"category": "Minor", "authority": "ATTO", "voting_period_days": 7, "examples": ["Bug fixes", "Optimizations"]},
+            {"category": "Standard", "authority": "ZEPTO", "voting_period_days": 14, "examples": ["New features", "API changes"]},
+            {"category": "Major", "authority": "YOCTO", "voting_period_days": 30, "examples": ["Spectral band changes"]},
+            {"category": "Constitutional", "authority": "PLANCK", "voting_period_days": 90, "examples": ["Clause modifications", "BHLS changes"]}
+        ],
+        "lifecycle": [
+            "1. PROPOSAL - Submit with energy escrow",
+            "2. VALIDATION - Constitutional Enforcer checks",
+            "3. DISCUSSION - Community review period",
+            "4. VOTING - Spectral authority weighted",
+            "5. APPROVAL - Threshold met",
+            "6. IMPLEMENTATION - Developer Council oversees",
+            "7. TESTING - Testnet validation",
+            "8. DEPLOYMENT - Phased mainnet rollout",
+            "9. MONITORING - 30-day observation"
+        ],
+        "energy_escrow": [
+            {"category": "Micro", "amount_nxt": 10},
+            {"category": "Minor", "amount_nxt": 100},
+            {"category": "Standard", "amount_nxt": 1000},
+            {"category": "Major", "amount_nxt": 10000},
+            {"category": "Constitutional", "amount_nxt": 100000}
+        ],
+        "approval_thresholds": [
+            {"category": "Micro", "threshold": "51%", "authority": "ATTO minimum"},
+            {"category": "Minor", "threshold": "51%", "authority": "ATTO minimum"},
+            {"category": "Standard", "threshold": "60%", "authority": "ZEPTO minimum"},
+            {"category": "Major", "threshold": "67%", "authority": "YOCTO minimum"},
+            {"category": "Constitutional", "threshold": "80%", "authority": "PLANCK minimum"}
+        ],
+        "emergency_upgrades": {
+            "process": "72-hour expedited voting at ZEPTO level",
+            "requirements": ["Security Auditor declaration", "Constitutional Guardian verification"],
+            "deployment": "Immediate with rollback ready"
+        },
+        "automatic_rejection": [
+            "Violates Lambda physics",
+            "Removes constitutional clauses",
+            "Lowers BHLS floor",
+            "Reduces spectral bands below 7",
+            "Changes GPL v3.0 license"
+        ]
+    }
+
+
 # ============================================
 # SECTOR API ENDPOINTS
 # ============================================
