@@ -2,6 +2,36 @@
 
 **Your Phone IS the Blockchain Node**
 
+---
+
+## ⚠️ GOVERNANCE NOTICE — READ BEFORE FORKING
+
+**NexusOS Governance Framework v1.0** is now in effect. All forks claiming NexusOS compatibility MUST comply with the [Fork Covenant](governance/FORK_COVENANT.md).
+
+### 7 Mandatory Requirements for Compatible Forks:
+1. ✅ Preserve Lambda Boson physics (Λ = hf/c²)
+2. ✅ Implement all 3 constitutional clauses (Non-Dominance, Immutable Rights, Energy-Backed Validity)
+3. ✅ Maintain BHLS floor ≥ 1,150 NXT/month
+4. ✅ Use 7-band spectral authority (NANO → PLANCK)
+5. ✅ Include GPL v3.0 license
+6. ✅ Credit original NexusOS project
+7. ✅ Pass constitutional enforcer tests
+
+**📜 Governance Documents:**
+| Document | Purpose |
+|----------|---------|
+| [GOVERNANCE.md](governance/GOVERNANCE.md) | Master governance framework |
+| [FORK_COVENANT.md](governance/FORK_COVENANT.md) | Fork requirements & naming rules |
+| [VERSIONING.md](governance/VERSIONING.md) | WNSP v7.x = MAINLINE |
+| [UPGRADE_PROTOCOL.md](governance/UPGRADE_PROTOCOL.md) | Protocol upgrade rules |
+| [DEVELOPER_COUNCIL.md](governance/DEVELOPER_COUNCIL.md) | Council structure |
+
+**⚡ MAINLINE:** WNSP v7.x (this repository, `main` branch)
+
+**🚫 Incompatible forks** (those removing physics, clauses, or BHLS) **MUST NOT use the "NexusOS" name.**
+
+---
+
 A unified mobile-first blockchain interface that transforms smartphones into complete blockchain nodes. Built on physics-based economics (E=hf) with quantum-resistant cryptography.
 
 ---
