@@ -11,15 +11,16 @@ Supported Industries:
 - Military: Command & control, logistics
 - SupplyChain: Provenance, logistics, trade
 - Environmental: Extraction, restoration, carbon tracking
+- CommunityHealth: Nutrition, fitness, education, infrastructure for ALL peoples
 
 Usage:
-    from wnsp_v7.industry import EnergyAdapter, EnvironmentalAdapter
+    from wnsp_v7.industry import EnergyAdapter, CommunityHealthAdapter
     
     adapter = EnergyAdapter()
     result = adapter.generate_power(generator_id, megawatts, attestations)
     
-    env = EnvironmentalAdapter()
-    result = env.apply_for_permit(company_id, site_id, ...)
+    health = CommunityHealthAdapter()
+    result = health.register_community(community_id, name, ...)
 """
 
 from .base import IndustryAdapter, load_sector_policy, SectorPolicy
@@ -28,6 +29,7 @@ from .security import SecurityAdapter
 from .military import MilitaryAdapter
 from .supply_chain import SupplyChainAdapter
 from .environmental import EnvironmentalAdapter
+from .community_health import CommunityHealthAdapter, ProgramType
 
 __all__ = [
     'IndustryAdapter',
@@ -37,7 +39,9 @@ __all__ = [
     'SecurityAdapter',
     'MilitaryAdapter',
     'SupplyChainAdapter',
-    'EnvironmentalAdapter'
+    'EnvironmentalAdapter',
+    'CommunityHealthAdapter',
+    'ProgramType'
 ]
 
-__version__ = '1.1.0'
+__version__ = '1.2.0'
