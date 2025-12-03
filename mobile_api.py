@@ -729,6 +729,39 @@ async def governance_constitution():
     }
 
 
+@app.get("/api/governance/council")
+async def governance_council():
+    """Get Developer Council information."""
+    return {
+        "council": {
+            "name": "NexusOS Developer Council",
+            "version": "1.0.0",
+            "phase": "Genesis",
+            "seats": [
+                {"role": "Protocol Architect", "authority": "PLANCK", "status": "active"},
+                {"role": "Physics Validator", "authority": "YOCTO", "status": "active"},
+                {"role": "Constitutional Guardian", "authority": "YOCTO", "status": "active"},
+                {"role": "Community Representative", "authority": "ATTO", "status": "open"},
+                {"role": "Security Auditor", "authority": "ZEPTO", "status": "active"}
+            ]
+        },
+        "fork_requirements": {
+            "preserve_lambda": "Λ = hf/c² must remain unchanged",
+            "constitutional_clauses": "All 3 clauses (C-0001, C-0002, C-0003) required",
+            "bhls_floor": "Cannot be reduced below 1,150 NXT/month",
+            "spectral_bands": "7-band system (NANO → PLANCK) required",
+            "license": "GPL v3.0 required"
+        },
+        "upgrade_authority": {
+            "minor": {"level": "ATTO", "examples": ["Bug fixes", "Optimizations"]},
+            "standard": {"level": "ZEPTO", "examples": ["New features", "API changes"]},
+            "major": {"level": "YOCTO", "examples": ["Spectral changes", "New clauses"]},
+            "constitutional": {"level": "PLANCK", "examples": ["Clause mods", "BHLS changes"]}
+        },
+        "covenant": "By forking NexusOS, developers agree to preserve Lambda physics, enforce constitutional clauses, protect BHLS floor, and maintain GPL v3.0 licensing."
+    }
+
+
 @app.get("/api/governance/proposals")
 async def governance_proposals():
     """Get all governance proposals."""
