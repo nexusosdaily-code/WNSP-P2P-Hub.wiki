@@ -1,8 +1,31 @@
 {
   "sector_id": "education",
   "sector_name": "Education",
-  "version": "1.0.0",
-  "description": "Policy pack for learning, credentialing, and skill attestation. Physics-based validation ensures verifiable credentials and BHLS free basic courses for all citizens.",
+  "version": "2.0.0",
+  "description": "Policy pack for learning, credentialing, and skill attestation. Physics-based validation ensures verifiable credentials and BHLS free basic courses for all citizens. Includes WNSP High School Curriculum as mainstream education standard.",
+  
+  "curriculum_standard": {
+    "name": "WNSP High School Curriculum",
+    "version": "1.0.0",
+    "grades": ["9", "10", "11", "12"],
+    "total_credits": 52,
+    "total_lessons": 40,
+    "core_subjects": [
+      "lambda_physics",
+      "wave_mechanics", 
+      "blockchain_fundamentals",
+      "spectral_authority",
+      "physics_economics",
+      "constitutional_law",
+      "decentralized_governance",
+      "industry_applications",
+      "wavelang_programming",
+      "civics_bhls"
+    ],
+    "bhls_free": true,
+    "lambda_signed_credentials": true,
+    "global_standard": true
+  },
 
   "band_mappings": {
     "PLANCK": {
