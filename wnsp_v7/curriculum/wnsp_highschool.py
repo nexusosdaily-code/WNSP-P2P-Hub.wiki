@@ -124,13 +124,16 @@ class StudentProgress:
     
     @property
     def progress_percent(self) -> float:
-        total_lessons = {
-            GradeLevel.GRADE_9: 40,
-            GradeLevel.GRADE_10: 40,
-            GradeLevel.GRADE_11: 40,
-            GradeLevel.GRADE_12: 40
+        lessons_per_grade = {
+            GradeLevel.GRADE_9: 10,
+            GradeLevel.GRADE_10: 10,
+            GradeLevel.GRADE_11: 10,
+            GradeLevel.GRADE_12: 10
         }
-        return min(100, (len(self.completed_lessons) / total_lessons.get(self.grade_level, 40)) * 100)
+        total_for_grade = lessons_per_grade.get(self.grade_level, 10)
+        if total_for_grade == 0:
+            return 0.0
+        return min(100.0, (len(self.completed_lessons) / total_for_grade) * 100)
     
     @property
     def average_score(self) -> float:
