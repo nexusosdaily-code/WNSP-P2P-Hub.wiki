@@ -4,31 +4,101 @@
 
 ---
 
-## ⚠️ GOVERNANCE NOTICE — READ BEFORE FORKING
+# 🚨 ATTENTION: ALL CLONERS, FORKERS & DEVELOPERS
 
-**NexusOS Governance Framework v1.0** is now in effect. All forks claiming NexusOS compatibility MUST comply with the [Fork Covenant](governance/FORK_COVENANT.md).
+**Welcome to NexusOS!** We're excited you're here. Before you build, please read this.
 
-### 7 Mandatory Requirements for Compatible Forks:
-1. ✅ Preserve Lambda Boson physics (Λ = hf/c²)
-2. ✅ Implement all 3 constitutional clauses (Non-Dominance, Immutable Rights, Energy-Backed Validity)
-3. ✅ Maintain BHLS floor ≥ 1,150 NXT/month
-4. ✅ Use 7-band spectral authority (NANO → PLANCK)
-5. ✅ Include GPL v3.0 license
-6. ✅ Credit original NexusOS project
-7. ✅ Pass constitutional enforcer tests
+---
 
-**📜 Governance Documents:**
+## 📋 BEFORE YOU START
+
+If you cloned or forked this repository, you are joining a **governed open-source project**. NexusOS is not just code — it's a physics-based civilization operating system with binding rules to protect all participants.
+
+### Step 1: Read the Fork Covenant
+**[governance/FORK_COVENANT.md](governance/FORK_COVENANT.md)** — Your binding agreement
+
+### Step 2: Understand the Rules
+Your fork/clone must comply with **7 mandatory requirements** to use the "NexusOS" name:
+
+| # | Requirement | Why It Matters |
+|---|-------------|----------------|
+| 1 | Preserve Lambda Boson physics (Λ = hf/c²) | Core scientific foundation |
+| 2 | Implement 3 constitutional clauses | Protects all users from exploitation |
+| 3 | Maintain BHLS floor ≥ 1,150 NXT/month | Guarantees basic living standards |
+| 4 | Use 7-band spectral authority (NANO → PLANCK) | Governance hierarchy |
+| 5 | Include GPL v3.0 license | Keeps code community-owned |
+| 6 | Credit original NexusOS project | Respects contributors |
+| 7 | Pass constitutional enforcer tests | Proves compliance |
+
+### Step 3: Stay Updated
+```bash
+git remote add upstream https://github.com/nexusosdaily-code/WNSP-P2P-Hub.git
+git pull upstream main
+```
+Derivatives must stay within **2 minor versions** of mainline (WNSP v7.x).
+
+---
+
+## 🔴 WHAT YOU CANNOT DO
+
+- Remove or weaken the 3 constitutional clauses
+- Lower the BHLS floor below 1,150 NXT/month
+- Strip out Lambda Boson physics
+- Use "NexusOS" name without compliance
+- Change to a non-GPL license
+
+**Violations forfeit the right to use "NexusOS" branding.**
+
+---
+
+## ✅ WHAT YOU CAN DO
+
+- Build new features on top of the core
+- Create industry-specific adapters
+- Improve performance and UX
+- Add new spectral bands
+- Extend the SDK
+- Translate documentation
+- Fork for experimentation (just don't call it "NexusOS" if non-compliant)
+
+---
+
+## 📜 Governance Documents
+
 | Document | Purpose |
 |----------|---------|
 | [GOVERNANCE.md](governance/GOVERNANCE.md) | Master governance framework |
 | [FORK_COVENANT.md](governance/FORK_COVENANT.md) | Fork requirements & naming rules |
 | [VERSIONING.md](governance/VERSIONING.md) | WNSP v7.x = MAINLINE |
-| [UPGRADE_PROTOCOL.md](governance/UPGRADE_PROTOCOL.md) | Protocol upgrade rules |
-| [DEVELOPER_COUNCIL.md](governance/DEVELOPER_COUNCIL.md) | Council structure |
+| [UPGRADE_PROTOCOL.md](governance/UPGRADE_PROTOCOL.md) | Protocol upgrade categories |
+| [DEVELOPER_COUNCIL.md](governance/DEVELOPER_COUNCIL.md) | Council structure & authority |
 
-**⚡ MAINLINE:** WNSP v7.x (this repository, `main` branch)
+---
 
-**🚫 Incompatible forks** (those removing physics, clauses, or BHLS) **MUST NOT use the "NexusOS" name.**
+## ⚡ MAINLINE DEFINITION
+
+**WNSP v7.x** at `github.com/nexusosdaily-code/WNSP-P2P-Hub` (main branch) is the canonical mainline.
+
+All compatible forks must:
+- Track within 2 minor versions
+- Pull security patches within 30 days
+- Pass constitutional enforcer tests
+
+---
+
+## 🤝 EXISTING CLONERS
+
+If you cloned before December 3, 2025:
+```bash
+git pull origin main
+```
+Then review `governance/FORK_COVENANT.md` for your obligations.
+
+---
+
+## 📞 Questions?
+
+Open a GitHub Issue or Discussion. We want you to succeed — within the rules that protect everyone.
 
 ---
 
