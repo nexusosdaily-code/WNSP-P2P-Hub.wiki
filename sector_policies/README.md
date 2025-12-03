@@ -13,12 +13,33 @@ Sector Policy Packs define how the universal Lambda Boson substrate adapts to sp
 
 ```
 sector_policies/
-├── energy.json       # Power grid, utilities, metering
-├── security.json     # Global security, access control
-├── military.json     # Defense, command & control
-├── supply_chain.json # Logistics, provenance
-└── schema.json       # Policy pack schema definition
+├── banking.json          # Banking & finance with BHLS floor (1,150 NXT)
+├── community_health.json # Healthcare and wellness
+├── education.json        # Learning, credentials, 10 free BHLS courses
+├── energy.json           # Power grid, utilities, metering
+├── environmental.json    # Climate, conservation, sustainability
+├── insurance.json        # Risk pooling, 50,000 NXT BHLS coverage
+├── legal.json            # Contracts, disputes, 5 hours BHLS legal aid
+├── military.json         # Defense, command & control
+├── real_estate.json      # Property rights, 50% BHLS housing subsidy
+├── security.json         # Global security, access control
+├── supply_chain.json     # Logistics, provenance
+├── transportation.json   # Transit, freight, 60 free BHLS journeys/month
+└── schema.json           # Policy pack schema definition
 ```
+
+## BHLS (Basic Human Living Standards) Guarantees
+
+All sector policies support BHLS guarantees for citizens:
+
+| Sector | BHLS Benefit |
+|--------|-------------|
+| Banking | 1,150 NXT minimum protected balance |
+| Insurance | 50,000 NXT basic coverage (zero premium) |
+| Education | 10 free basic courses |
+| Legal | 5 hours free legal aid per year |
+| Real Estate | 50% housing subsidy |
+| Transportation | 60 free transit journeys per month |
 
 ## Core Principle
 
