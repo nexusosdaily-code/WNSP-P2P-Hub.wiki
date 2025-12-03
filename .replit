@@ -27,6 +27,10 @@ args = "WNSP Media Server"
 task = "workflow.run"
 args = "Start application"
 
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Mobile API"
+
 [[workflows.workflow]]
 name = "WNSP Media Server"
 author = "agent"
@@ -49,6 +53,17 @@ waitForPort = 5000
 
 [workflows.workflow.metadata]
 outputType = "webview"
+
+[[workflows.workflow]]
+name = "Mobile API"
+author = "agent"
+
+[workflows.workflow.metadata]
+outputType = "console"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "uvicorn mobile_api:app --host 0.0.0.0 --port 8000 --reload"
 
 [[ports]]
 localPort = 5000
