@@ -38,6 +38,25 @@ class ProgramType(Enum):
     ELDER_CARE = "elder_care"
     INFRASTRUCTURE = "infrastructure"
     EMERGENCY_RESPONSE = "emergency_response"
+    MEDICAL_DEVICES = "medical_devices"
+    VISION_CARE = "vision_care"
+    HEARING_CARE = "hearing_care"
+
+
+class DeviceType(Enum):
+    COLORBLIND_GLASSES = "colorblind_glasses"
+    CORRECTIVE_GLASSES = "corrective_glasses"
+    HEARING_AIDS = "hearing_aids"
+    PROSTHETICS = "prosthetics"
+    MOBILITY_AIDS = "mobility_aids"
+    DIABETES_MONITORS = "diabetes_monitors"
+    BLOOD_PRESSURE_MONITORS = "blood_pressure_monitors"
+
+
+class ColorblindType(Enum):
+    PROTAN = "protan"      # Red-weak
+    DEUTAN = "deutan"      # Green-weak
+    TRITAN = "tritan"      # Blue-weak
 
 
 class CommunityHealthAdapter(IndustryAdapter):
@@ -59,6 +78,9 @@ class CommunityHealthAdapter(IndustryAdapter):
         self._disbursements: List[Dict] = []
         self._bhls_distributions: Dict[str, List[Dict]] = {}
         self._infrastructure_projects: Dict[str, Dict] = {}
+        self._manufactured_devices: Dict[str, Dict] = {}
+        self._device_distributions: List[Dict] = []
+        self._vision_screenings: List[Dict] = []
     
     def register_community(
         self,
@@ -610,3 +632,271 @@ class CommunityHealthAdapter(IndustryAdapter):
         status["total_disbursed"] = status["total_allocated"] - status["total_remaining"]
         
         return status
+    
+    def manufacture_colorblind_glasses(
+        self,
+        batch_id: str,
+        colorblind_type: ColorblindType,
+        quantity: int,
+        wavelength_specs: Dict,
+        attestations: List[Attestation],
+        energy_escrow_nxt: float
+    ) -> OperationResult:
+        """
+        Manufacture colorblind glasses with wavelength filtering.
+        Uses notch filter technology to filter specific wavelengths.
+        
+        Wavelength specs should include:
+        - target_wavelength_nm: Target wavelength to filter (530-560nm typical)
+        - filter_bandwidth_nm: Width of filter notch (10-20nm typical)
+        """
+        operation = IndustryOperation(
+            sector_id=self.sector_id,
+            operation_id="colorblind_glasses",
+            entity_id=batch_id,
+            payload={
+                "colorblind_type": colorblind_type.value,
+                "quantity": quantity,
+                "wavelength_specs": wavelength_specs,
+                "device_type": DeviceType.COLORBLIND_GLASSES.value
+            },
+            attestations=attestations,
+            energy_escrow_nxt=energy_escrow_nxt
+        )
+        
+        result = self.execute_operation(operation)
+        
+        if result.success:
+            self._manufactured_devices[batch_id] = {
+                "device_type": DeviceType.COLORBLIND_GLASSES.value,
+                "colorblind_type": colorblind_type.value,
+                "quantity": quantity,
+                "quantity_distributed": 0,
+                "wavelength_specs": wavelength_specs,
+                "manufactured_date": datetime.now().isoformat(),
+                "lambda_mass": result.lambda_mass,
+                "status": "manufactured"
+            }
+        
+        return result
+    
+    def manufacture_device(
+        self,
+        batch_id: str,
+        device_type: DeviceType,
+        quantity: int,
+        specifications: Dict,
+        attestations: List[Attestation],
+        energy_escrow_nxt: float
+    ) -> OperationResult:
+        """Manufacture medical devices (glasses, hearing aids, prosthetics)."""
+        operation = IndustryOperation(
+            sector_id=self.sector_id,
+            operation_id="device_manufacturing",
+            entity_id=batch_id,
+            payload={
+                "device_type": device_type.value,
+                "quantity": quantity,
+                "specifications": specifications
+            },
+            attestations=attestations,
+            energy_escrow_nxt=energy_escrow_nxt
+        )
+        
+        result = self.execute_operation(operation)
+        
+        if result.success:
+            self._manufactured_devices[batch_id] = {
+                "device_type": device_type.value,
+                "quantity": quantity,
+                "quantity_distributed": 0,
+                "specifications": specifications,
+                "manufactured_date": datetime.now().isoformat(),
+                "lambda_mass": result.lambda_mass,
+                "status": "manufactured"
+            }
+        
+        return result
+    
+    def conduct_vision_screening(
+        self,
+        screening_id: str,
+        community_id: str,
+        participants: int,
+        conditions_identified: Dict,
+        attestations: List[Attestation],
+        energy_escrow_nxt: float
+    ) -> OperationResult:
+        """
+        Conduct community vision screening to identify needs.
+        Identifies colorblindness, myopia, hyperopia, etc.
+        """
+        operation = IndustryOperation(
+            sector_id=self.sector_id,
+            operation_id="vision_screening",
+            entity_id=screening_id,
+            payload={
+                "community_id": community_id,
+                "participants": participants,
+                "conditions_identified": conditions_identified
+            },
+            attestations=attestations,
+            energy_escrow_nxt=energy_escrow_nxt
+        )
+        
+        result = self.execute_operation(operation)
+        
+        if result.success:
+            self._vision_screenings.append({
+                "screening_id": screening_id,
+                "community_id": community_id,
+                "participants": participants,
+                "conditions": conditions_identified,
+                "timestamp": datetime.now().isoformat()
+            })
+        
+        return result
+    
+    def distribute_device(
+        self,
+        distribution_id: str,
+        batch_id: str,
+        recipient_id: str,
+        community_id: str,
+        attestations: List[Attestation],
+        energy_escrow_nxt: float
+    ) -> OperationResult:
+        """Distribute medical device to community member."""
+        if batch_id not in self._manufactured_devices:
+            return OperationResult(
+                success=False,
+                message=f"Batch {batch_id} not found"
+            )
+        
+        batch = self._manufactured_devices[batch_id]
+        if batch["quantity_distributed"] >= batch["quantity"]:
+            return OperationResult(
+                success=False,
+                message=f"Batch {batch_id} fully distributed"
+            )
+        
+        operation = IndustryOperation(
+            sector_id=self.sector_id,
+            operation_id="device_distribution",
+            entity_id=distribution_id,
+            payload={
+                "batch_id": batch_id,
+                "recipient_id": recipient_id,
+                "community_id": community_id,
+                "device_type": batch["device_type"]
+            },
+            attestations=attestations,
+            energy_escrow_nxt=energy_escrow_nxt
+        )
+        
+        result = self.execute_operation(operation)
+        
+        if result.success:
+            batch["quantity_distributed"] += 1
+            self._device_distributions.append({
+                "distribution_id": distribution_id,
+                "batch_id": batch_id,
+                "recipient_id": recipient_id,
+                "community_id": community_id,
+                "device_type": batch["device_type"],
+                "timestamp": datetime.now().isoformat()
+            })
+        
+        return result
+    
+    def fit_device(
+        self,
+        fitting_id: str,
+        recipient_id: str,
+        device_type: DeviceType,
+        fitting_details: Dict,
+        attestations: List[Attestation],
+        energy_escrow_nxt: float
+    ) -> OperationResult:
+        """Professional fitting of medical devices."""
+        operation = IndustryOperation(
+            sector_id=self.sector_id,
+            operation_id="device_fitting",
+            entity_id=fitting_id,
+            payload={
+                "recipient_id": recipient_id,
+                "device_type": device_type.value,
+                "fitting_details": fitting_details
+            },
+            attestations=attestations,
+            energy_escrow_nxt=energy_escrow_nxt
+        )
+        
+        return self.execute_operation(operation)
+    
+    def track_health_outcome(
+        self,
+        tracking_id: str,
+        recipient_id: str,
+        device_type: DeviceType,
+        baseline: Dict,
+        current: Dict,
+        improvement_notes: str,
+        attestations: List[Attestation],
+        energy_escrow_nxt: float
+    ) -> OperationResult:
+        """Track health improvement from device usage."""
+        operation = IndustryOperation(
+            sector_id=self.sector_id,
+            operation_id="outcome_tracking",
+            entity_id=tracking_id,
+            payload={
+                "recipient_id": recipient_id,
+                "device_type": device_type.value,
+                "baseline": baseline,
+                "current": current,
+                "improvement_notes": improvement_notes
+            },
+            attestations=attestations,
+            energy_escrow_nxt=energy_escrow_nxt
+        )
+        
+        return self.execute_operation(operation)
+    
+    def get_manufactured_devices(self, device_type: Optional[DeviceType] = None) -> Dict:
+        """Get manufactured device inventory."""
+        if device_type:
+            return {
+                k: v for k, v in self._manufactured_devices.items()
+                if v["device_type"] == device_type.value
+            }
+        return self._manufactured_devices
+    
+    def get_device_distribution_stats(self) -> Dict:
+        """Get device distribution statistics."""
+        stats = {
+            "total_manufactured": 0,
+            "total_distributed": 0,
+            "by_device_type": {}
+        }
+        
+        for batch in self._manufactured_devices.values():
+            device_type = batch["device_type"]
+            if device_type not in stats["by_device_type"]:
+                stats["by_device_type"][device_type] = {
+                    "manufactured": 0,
+                    "distributed": 0
+                }
+            
+            stats["total_manufactured"] += batch["quantity"]
+            stats["total_distributed"] += batch["quantity_distributed"]
+            stats["by_device_type"][device_type]["manufactured"] += batch["quantity"]
+            stats["by_device_type"][device_type]["distributed"] += batch["quantity_distributed"]
+        
+        return stats
+    
+    def get_vision_screening_results(self, community_id: Optional[str] = None) -> List[Dict]:
+        """Get vision screening results."""
+        if community_id:
+            return [s for s in self._vision_screenings if s["community_id"] == community_id]
+        return self._vision_screenings

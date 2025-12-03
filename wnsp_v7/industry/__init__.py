@@ -29,7 +29,7 @@ from .security import SecurityAdapter
 from .military import MilitaryAdapter
 from .supply_chain import SupplyChainAdapter
 from .environmental import EnvironmentalAdapter
-from .community_health import CommunityHealthAdapter, ProgramType
+from .community_health import CommunityHealthAdapter, ProgramType, DeviceType, ColorblindType
 
 __all__ = [
     'IndustryAdapter',
@@ -41,7 +41,9 @@ __all__ = [
     'SupplyChainAdapter',
     'EnvironmentalAdapter',
     'CommunityHealthAdapter',
-    'ProgramType'
+    'ProgramType',
+    'DeviceType',
+    'ColorblindType'
 ]
 
-__version__ = '1.2.0'
+__version__ = '1.3.0'

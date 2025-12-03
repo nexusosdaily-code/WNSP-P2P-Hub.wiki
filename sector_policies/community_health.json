@@ -158,6 +158,69 @@
       "required_band": "YOCTO",
       "required_attestations": ["auditor_certification", "fund_tracing", "outcome_measurement"],
       "energy_multiplier": 5.0
+    },
+    "device_manufacturing": {
+      "name": "Medical Device Manufacturing",
+      "description": "Track manufacturing of medical devices (glasses, hearing aids, prosthetics)",
+      "required_band": "ZEPTO",
+      "required_attestations": ["manufacturing_license", "quality_control", "materials_sourcing"],
+      "energy_multiplier": 3.0
+    },
+    "colorblind_glasses": {
+      "name": "Colorblind Glasses Production",
+      "description": "Manufacture wavelength-filtering glasses for color vision correction",
+      "required_band": "ZEPTO",
+      "required_attestations": ["optical_calibration", "wavelength_verification", "quality_inspection"],
+      "energy_multiplier": 3.0
+    },
+    "device_quality_test": {
+      "name": "Device Quality Testing",
+      "description": "Quality assurance testing for medical devices",
+      "required_band": "ATTO",
+      "required_attestations": ["test_protocol", "test_results", "certification_body"],
+      "energy_multiplier": 2.0
+    },
+    "device_distribution": {
+      "name": "Medical Device Distribution",
+      "description": "Track distribution of medical devices to communities",
+      "required_band": "ATTO",
+      "required_attestations": ["device_registry", "recipient_verification", "fitting_confirmation"],
+      "energy_multiplier": 1.0
+    },
+    "device_fitting": {
+      "name": "Device Fitting Session",
+      "description": "Professional fitting of medical devices (glasses, hearing aids)",
+      "required_band": "FEMTO",
+      "required_attestations": ["fitter_certification", "patient_assessment", "fitting_record"],
+      "energy_multiplier": 1.0
+    },
+    "vision_screening": {
+      "name": "Vision Screening",
+      "description": "Community vision screening to identify needs",
+      "required_band": "FEMTO",
+      "required_attestations": ["screening_protocol", "optometrist_certification", "results_record"],
+      "energy_multiplier": 1.0
+    },
+    "hearing_screening": {
+      "name": "Hearing Screening",
+      "description": "Community hearing screening to identify needs",
+      "required_band": "FEMTO",
+      "required_attestations": ["screening_protocol", "audiologist_certification", "results_record"],
+      "energy_multiplier": 1.0
+    },
+    "device_maintenance": {
+      "name": "Device Maintenance",
+      "description": "Track maintenance and repair of distributed medical devices",
+      "required_band": "PICO",
+      "required_attestations": ["maintenance_record", "technician_certification"],
+      "energy_multiplier": 0.5
+    },
+    "outcome_tracking": {
+      "name": "Health Outcome Tracking",
+      "description": "Track health improvements from device usage",
+      "required_band": "FEMTO",
+      "required_attestations": ["baseline_assessment", "follow_up_assessment", "patient_feedback"],
+      "energy_multiplier": 1.0
     }
   },
   
@@ -246,8 +309,43 @@
       "maternal_health",
       "elder_care",
       "infrastructure",
-      "emergency_response"
+      "emergency_response",
+      "medical_devices",
+      "vision_care",
+      "hearing_care"
     ]
+  },
+  
+  "medical_devices": {
+    "supported_devices": [
+      "colorblind_glasses",
+      "corrective_glasses",
+      "hearing_aids",
+      "prosthetics",
+      "mobility_aids",
+      "diabetes_monitors",
+      "blood_pressure_monitors"
+    ],
+    "manufacturing_standards": {
+      "quality_control_required": true,
+      "materials_traceability": true,
+      "wavelength_calibration_for_optical": true,
+      "third_party_testing": true
+    },
+    "distribution_rules": {
+      "needs_based_priority": true,
+      "bhls_subsidy_eligible": true,
+      "fitting_required": true,
+      "follow_up_required": true,
+      "maintenance_included": true
+    },
+    "colorblind_glasses_specs": {
+      "wavelength_filtering": "notch_filter_technology",
+      "target_wavelengths_nm": [530, 560],
+      "filter_bandwidth_nm": 15,
+      "types_supported": ["protan", "deutan", "tritan"],
+      "calibration_required": true
+    }
   },
   
   "infrastructure_requirements": {
